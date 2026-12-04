@@ -80,7 +80,7 @@ jobs:
 
   macos:
     name: macOS
-    runs-on: macos-14
+    runs-on: macos-latest
     env:
       HAVE_SIGNING: ${{ secrets.MACOS_CERT_P12 != '' }}
       HAVE_NOTARY: ${{ secrets.NOTARY_KEY_P8 != '' }}
@@ -244,7 +244,7 @@ jobs:
   package:
     name: Submission package
     needs: [windows, macos, linux]
-    runs-on: macos-14
+    runs-on: macos-latest
     permissions:
       contents: write
     steps:
