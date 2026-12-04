@@ -17,20 +17,21 @@
 #include "presentation/RoutesAircraftPanel.h"
 
 MainWindow::MainWindow(std::shared_ptr<User> user, QWidget *parent)
-    : QMainWindow(parent), user_(user), logoutRequested_(false)
+    : QMainWindow(parent), user_(user), tabs_(nullptr), userLabel_(nullptr), logoutRequested_(false)
 {
     setWindowTitle("Musafir - Flight Reservation System");
     resize(1180, 680);
 
     QLabel *title = new QLabel("Musafir");
     title->setObjectName("appTitle");
-    QLabel *userLabel = new QLabel(user_->fullName() + "  |  " + user_->role());
+    userLabel_ = new QLabel;
+    updateUserLabel();
     QPushButton *logoutButton = new QPushButton("Log Out");
 
     QHBoxLayout *header = new QHBoxLayout;
     header->addWidget(title);
     header->addStretch();
-    header->addWidget(userLabel);
+    header->addWidget(userLabel_);
     header->addWidget(logoutButton);
 
     tabs_ = new QTabWidget;
@@ -64,7 +65,12 @@ void MainWindow::buildTabs()
     if (role == "Customer") {
         tabs_->addTab(new FlightSearchPanel(user_->id()), "Search Flights");
         tabs_->addTab(new ReservationsPanel(user_->id()), "My Bookings");
-        tabs_->addTab(new ProfilePanel(user_->id()), "My Profile");
+        ProfilePanel *profilePanel = new ProfilePanel(user_->id());
+        connect(profilePanel, &ProfilePanel::profileSaved, this, [this](const QString &fullName) {
+            user_->setFullName(fullName);
+            updateUserLabel();
+        });
+        tabs_->addTab(profilePanel, "My Profile");
     } else if (role == "Flight Agent") {
         tabs_->addTab(new FlightSearchPanel(0), "Flight Schedule");
         tabs_->addTab(new CustomersPanel, "Customers");
@@ -74,6 +80,11 @@ void MainWindow::buildTabs()
         tabs_->addTab(new FlightsAdminPanel, "Flights");
         tabs_->addTab(new RoutesAircraftPanel, "Routes and Aircraft");
     }
+}
+
+void MainWindow::updateUserLabel()
+{
+    userLabel_->setText(user_->fullName() + "  |  " + user_->role());
 }
 
 void MainWindow::onTabChanged(int index)

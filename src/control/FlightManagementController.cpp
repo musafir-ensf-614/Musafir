@@ -2,6 +2,8 @@
 #include "control/SessionContext.h"
 #include <cmath>
 
+#include <QDateTime>
+
 std::vector<Flight> FlightManagementController::allFlights()
 {
     if (!SessionContext::isAdmin()) return {};
@@ -29,6 +31,10 @@ bool FlightManagementController::validateFlight(const Flight &flight, QString &e
     if (!flight.departure().isValid() || !flight.arrival().isValid() ||
         flight.arrival() <= flight.departure()) {
         error = "The arrival time must be after the departure time.";
+        return false;
+    }
+    if (flight.departure() <= QDateTime::currentDateTime()) {
+        error = "The departure time must be in the future.";
         return false;
     }
     if (!std::isfinite(flight.price()) || flight.price() <= 0) {

@@ -97,6 +97,9 @@ void RoutesAircraftPanel::onRemoveRoute()
         Ui::showError(this, "Please select a route first.");
         return;
     }
+    if (!Ui::confirm(this, "Remove the selected route?"))
+        return;
+
     QString error;
     if (!managementController_.removeRoute(routeId, error)) {
         Ui::showError(this, error);
@@ -123,6 +126,9 @@ void RoutesAircraftPanel::onRemoveAircraft()
         Ui::showError(this, "Please select an aircraft first.");
         return;
     }
+    if (!Ui::confirm(this, "Remove the selected aircraft?"))
+        return;
+
     QString error;
     if (!managementController_.removeAircraft(aircraftId, error)) {
         Ui::showError(this, error);

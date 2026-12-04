@@ -1,5 +1,7 @@
 #include "presentation/PaymentsPanel.h"
 
+#include <QHBoxLayout>
+#include <QPushButton>
 #include <QVBoxLayout>
 
 #include "domain/Reservation.h"
@@ -10,8 +12,16 @@ PaymentsPanel::PaymentsPanel(QWidget *parent) : Panel(parent)
     table_ = Ui::createTable({"Payment ID", "Booking Code", "Amount", "Method", "Account",
                               "Status", "Date"}, this);
 
+    QPushButton *refreshButton = new QPushButton("Refresh");
+    QHBoxLayout *actions = new QHBoxLayout;
+    actions->addWidget(refreshButton);
+    actions->addStretch();
+
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(table_);
+    layout->addLayout(actions);
+
+    connect(refreshButton, &QPushButton::clicked, this, [this]() { refresh(); });
 
     refresh();
 }

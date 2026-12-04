@@ -15,7 +15,9 @@ FlightsAdminPanel::FlightsAdminPanel(QWidget *parent) : Panel(parent)
     QPushButton *addButton = new QPushButton("Add Flight");
     QPushButton *editButton = new QPushButton("Edit Flight");
     QPushButton *removeButton = new QPushButton("Remove Flight");
+    QPushButton *refreshButton = new QPushButton("Refresh");
     QHBoxLayout *actions = new QHBoxLayout;
+    actions->addWidget(refreshButton);
     actions->addStretch();
     actions->addWidget(addButton);
     actions->addWidget(editButton);
@@ -28,6 +30,7 @@ FlightsAdminPanel::FlightsAdminPanel(QWidget *parent) : Panel(parent)
     connect(addButton, &QPushButton::clicked, this, [this]() { onAdd(); });
     connect(editButton, &QPushButton::clicked, this, [this]() { onEdit(); });
     connect(removeButton, &QPushButton::clicked, this, [this]() { onRemove(); });
+    connect(refreshButton, &QPushButton::clicked, this, [this]() { refresh(); });
 
     refresh();
 }

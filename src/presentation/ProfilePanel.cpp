@@ -70,5 +70,6 @@ void ProfilePanel::onSave()
         Ui::showError(this, error);
         return;
     }
+    emit profileSaved(customer.fullName());
     Ui::showInfo(this, "Your profile was saved.");
 }

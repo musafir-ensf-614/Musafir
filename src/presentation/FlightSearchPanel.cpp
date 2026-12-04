@@ -46,14 +46,18 @@ FlightSearchPanel::FlightSearchPanel(int customerId, QWidget *parent)
     layout->addLayout(filters);
     layout->addWidget(table_);
 
+    // Refresh reruns the current search, so departed flights drop off the list.
+    QPushButton *refreshButton = new QPushButton("Refresh");
+    QHBoxLayout *actions = new QHBoxLayout;
+    actions->addWidget(refreshButton);
+    actions->addStretch();
     if (customerId_ != 0) {
         QPushButton *bookButton = new QPushButton("Book Selected Flight");
-        QHBoxLayout *actions = new QHBoxLayout;
-        actions->addStretch();
         actions->addWidget(bookButton);
-        layout->addLayout(actions);
         connect(bookButton, &QPushButton::clicked, this, [this]() { onBook(); });
     }
+    layout->addLayout(actions);
+    connect(refreshButton, &QPushButton::clicked, this, [this]() { refresh(); });
 
     connect(dateCheck_, &QCheckBox::toggled, dateEdit_, &QDateEdit::setEnabled);
     connect(searchButton, &QPushButton::clicked, this, [this]() { refresh(); });

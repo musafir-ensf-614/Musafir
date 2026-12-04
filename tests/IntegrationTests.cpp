@@ -186,6 +186,9 @@ int main(int argc, char** argv) {
         const auto departure=QDateTime::currentDateTime().addDays(10);
         const Aircraft stalePlane(plane->id(), plane->model(), 999);
         Flight created(0,"TEST614","Test Airline",*route,stalePlane,departure,departure.addSecs(3600),100,999);
+        const auto past=QDateTime::currentDateTime().addDays(-1);
+        Flight backdated(0,"PAST614","Test Airline",*route,stalePlane,past,past.addSecs(3600),100,999);
+        check(!admin.addFlight(backdated,message),"Reject flight departing in the past");
         check(admin.addFlight(created,message),"Add flight");
         auto managed=admin.allFlights();auto it=std::find_if(managed.begin(),managed.end(),[](const Flight& f){return f.flightNumber()=="TEST614";});
         check(it!=managed.end(),"View new flight");

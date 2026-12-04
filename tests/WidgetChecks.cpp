@@ -1,5 +1,6 @@
 #include <QApplication>
 #include <QComboBox>
+#include <QLabel>
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QPlainTextEdit>
@@ -132,6 +133,23 @@ int main(int argc, char **argv)
             tabs->setCurrentIndex(0);
             check(table->item(0, 8)->text().toInt() == seatsBefore - 1,
                   "Search widget shows the reduced seat count");
+
+            tabs->setCurrentIndex(2);
+            QLineEdit *nameField = nullptr;
+            for (auto *field : tabs->currentWidget()->findChildren<QLineEdit *>()) {
+                if (field->text() == user->fullName())
+                    nameField = field;
+            }
+            auto *save = button(tabs->currentWidget(), "Save Changes");
+            check(nameField && save, "Profile tab shows the customer's name");
+            nameField->setText("Renamed Customer");
+            save->click();
+            bool headerUpdated = false;
+            for (auto *label : window.findChildren<QLabel *>()) {
+                if (label->text().startsWith("Renamed Customer  |"))
+                    headerUpdated = true;
+            }
+            check(headerUpdated, "Header shows the new name after a profile update");
         }
         SessionContext::end();
         Database::instance().close();

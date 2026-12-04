@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <memory>
+#include <QLabel>
 #include <QMainWindow>
 #include <QTabWidget>
 
@@ -21,9 +22,12 @@ private:
 
     void showPromotion();
 
+    void updateUserLabel();
+
     std::shared_ptr<User> user_;
     PromotionController promotionController_;
     QTabWidget *tabs_;
+    QLabel *userLabel_;
     bool logoutRequested_;
 };
 

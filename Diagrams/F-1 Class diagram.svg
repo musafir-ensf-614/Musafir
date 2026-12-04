@@ -11,14 +11,14 @@
 <rect x="10" y="15" width="2640" height="700" fill="none" stroke="#9AA6B2" stroke-width="1" stroke-dasharray="8,5"/>
 <text transform="translate(30,365.0) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#4A5868">Boundary classes · presentation layer</text>
 <path d="M438.0,260 L438.0,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
-<path d="M589.0,260 L589.0,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
-<path d="M796.5,260 L796.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M624.5,260 L624.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M821.5,260 L821.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
 <path d="M1052.5,260 L1052.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
 <path d="M1595.0,260 L1595.0,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
 <path d="M1766.5,260 L1766.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
 <path d="M1948.5,260 L1948.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
 <path d="M2046,90 L1236,90" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
-<path d="M2126,204 L2126,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M2126,219 L2126,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
 <path d="M186,174 L186,520 L336,520" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
 <path d="M416,361 L416,470" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
 <path d="M766,389 L766,470" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
@@ -30,7 +30,7 @@
 <path d="M136,174 L136,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
 <path d="M406,599 L406,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
 <path d="M486,361 L486,440 L531,440 L531,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
-<path d="M586,359 L586,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M586,374 L586,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
 <path d="M946,404 L946,650 L636,650 L636,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
 <path d="M961,404 L961,670 L916,670 L916,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
 <path d="M1086,404 L1086,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
@@ -97,7 +97,7 @@
 <line x1="1116" y1="98" x2="1236" y2="98" stroke="#181818" stroke-width="1"/>
 <line x1="1116" y1="108" x2="1236" y2="108" stroke="#181818" stroke-width="1"/>
 <text x="1124.0" y="123.0" font-size="12" font-weight="normal" font-style="italic" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
-<rect x="2046" y="60" width="200" height="144" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<rect x="2046" y="60" width="200" height="159" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
 <text x="2146.0" y="75.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
 <text x="2146.0" y="91.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">MainWindow</text>
 <line x1="2046" y1="98" x2="2246" y2="98" stroke="#181818" stroke-width="1"/>
@@ -108,6 +108,7 @@
 <text x="2054.0" y="166.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-buildTabs()</text>
 <text x="2054.0" y="181.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onTabChanged(index)</text>
 <text x="2054.0" y="196.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-showPromotion()</text>
+<text x="2054.0" y="211.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-updateUserLabel()</text>
 <rect x="376" y="260" width="124" height="101" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
 <text x="438.0" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
 <text x="438.0" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">CustomersPanel</text>
@@ -116,24 +117,25 @@
 <text x="384.0" y="323.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
 <text x="384.0" y="338.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onAdd()</text>
 <text x="384.0" y="353.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onEdit()</text>
-<rect x="536" y="260" width="106" height="99" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
-<text x="589.0" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
-<text x="589.0" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">ProfilePanel</text>
-<line x1="536" y1="298" x2="642" y2="298" stroke="#181818" stroke-width="1"/>
-<text x="544.0" y="313.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
-<line x1="536" y1="321" x2="642" y2="321" stroke="#181818" stroke-width="1"/>
-<text x="544.0" y="336.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
-<text x="544.0" y="351.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onSave()</text>
-<rect x="726" y="260" width="141" height="129" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
-<text x="796.5" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
-<text x="796.5" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">FlightSearchPanel</text>
-<line x1="726" y1="298" x2="867" y2="298" stroke="#181818" stroke-width="1"/>
-<text x="734.0" y="313.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
-<text x="734.0" y="328.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-flights : vector&lt;Flight&gt;</text>
-<line x1="726" y1="336" x2="867" y2="336" stroke="#181818" stroke-width="1"/>
-<text x="734.0" y="351.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
-<text x="734.0" y="366.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onClear()</text>
-<text x="734.0" y="381.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onBook()</text>
+<rect x="526" y="260" width="197" height="114" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="624.5" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="624.5" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">ProfilePanel</text>
+<line x1="526" y1="298" x2="723" y2="298" stroke="#181818" stroke-width="1"/>
+<text x="534.0" y="313.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
+<line x1="526" y1="321" x2="723" y2="321" stroke="#181818" stroke-width="1"/>
+<text x="534.0" y="336.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<text x="534.0" y="351.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+«signal» profileSaved(fullName)</text>
+<text x="534.0" y="366.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onSave()</text>
+<rect x="751" y="260" width="141" height="129" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="821.5" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="821.5" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">FlightSearchPanel</text>
+<line x1="751" y1="298" x2="892" y2="298" stroke="#181818" stroke-width="1"/>
+<text x="759.0" y="313.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
+<text x="759.0" y="328.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-flights : vector&lt;Flight&gt;</text>
+<line x1="751" y1="336" x2="892" y2="336" stroke="#181818" stroke-width="1"/>
+<text x="759.0" y="351.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<text x="759.0" y="366.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onClear()</text>
+<text x="759.0" y="381.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onBook()</text>
 <rect x="936" y="260" width="233" height="144" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
 <text x="1052.5" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
 <text x="1052.5" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">ReservationsPanel</text>
