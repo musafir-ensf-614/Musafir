@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(Musafir VERSION 0.1 LANGUAGES CXX)
+# Release builds pass the version from the Git tag (v0.2 gives 0.2); other builds use the default.
+set(MUSAFIR_VERSION "" CACHE STRING "Version shown in the app")
+if(NOT MUSAFIR_VERSION)
+    set(MUSAFIR_VERSION "0.1")
+endif()
+project(Musafir VERSION ${MUSAFIR_VERSION} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

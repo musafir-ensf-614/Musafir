@@ -41,9 +41,19 @@ jobs:
           arch: win64_msvc2022_64
           cache: true
 
+      - name: Take the version from the release tag
+        shell: bash
+        run: |
+          VERSION=""
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION=$(echo "${GITHUB_REF_NAME#v}" | grep -oE '^[0-9]+(\.[0-9]+){0,3}' || true)
+          fi
+          echo "Version: ${VERSION:-default from CMakeLists.txt}"
+          echo "MUSAFIR_VERSION=$VERSION" >> "$GITHUB_ENV"
+
       - name: Build
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMUSAFIR_BUILD_TESTS=ON
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMUSAFIR_BUILD_TESTS=ON "-DMUSAFIR_VERSION=$env:MUSAFIR_VERSION"
           cmake --build build
 
       - name: Test
@@ -104,9 +114,19 @@ jobs:
           version: ${{ env.QT_VERSION_MACOS }}
           cache: true
 
+      - name: Take the version from the release tag
+        shell: bash
+        run: |
+          VERSION=""
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION=$(echo "${GITHUB_REF_NAME#v}" | grep -oE '^[0-9]+(\.[0-9]+){0,3}' || true)
+          fi
+          echo "Version: ${VERSION:-default from CMakeLists.txt}"
+          echo "MUSAFIR_VERSION=$VERSION" >> "$GITHUB_ENV"
+
       - name: Build (universal, for Apple silicon and Intel)
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMUSAFIR_BUILD_TESTS=ON \
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMUSAFIR_BUILD_TESTS=ON "-DMUSAFIR_VERSION=$MUSAFIR_VERSION" \
             -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
           cmake --build build -j 4
 
@@ -224,9 +244,19 @@ jobs:
           version: ${{ env.QT_VERSION }}
           cache: true
 
+      - name: Take the version from the release tag
+        shell: bash
+        run: |
+          VERSION=""
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION=$(echo "${GITHUB_REF_NAME#v}" | grep -oE '^[0-9]+(\.[0-9]+){0,3}' || true)
+          fi
+          echo "Version: ${VERSION:-default from CMakeLists.txt}"
+          echo "MUSAFIR_VERSION=$VERSION" >> "$GITHUB_ENV"
+
       - name: Build
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMUSAFIR_BUILD_TESTS=ON
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMUSAFIR_BUILD_TESTS=ON "-DMUSAFIR_VERSION=$MUSAFIR_VERSION"
           cmake --build build
 
       - name: Test
