@@ -10,6 +10,8 @@ reservations, and administrators manage flights, routes and aircraft.
 
 | Item | What it is |
 |---|---|
+| `Musafir_Design_Document.docx` and `.pdf` | The design document, in Word and PDF |
+| `Diagrams/` | High-resolution versions of the diagrams in the design document, as `.svg` (to view) and `.drawio` (to edit in draw.io) |
 | `Musafir_Executables/Windows/` | `Musafir.exe` with the Qt and Visual C++ libraries it needs |
 | `Musafir_Executables/macOS/` | `Musafir.app`, for Apple silicon and Intel Macs (macOS 12 or later) |
 | `Musafir_Executables/Linux/` | `Musafir-x86_64.AppImage`, a single file for 64-bit Linux |
