@@ -24,6 +24,7 @@ concurrency:
 
 env:
   QT_VERSION: "6.8.3"
+  QT_VERSION_MACOS: "6.11.3"
 
 jobs:
   windows:
@@ -87,9 +88,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Qt 6.8 links the AGL framework, which newer macOS SDKs no longer include.
       - uses: jurplel/install-qt-action@v4
         with:
-          version: ${{ env.QT_VERSION }}
+          version: ${{ env.QT_VERSION_MACOS }}
           cache: true
 
       - name: Build (universal, for Apple silicon and Intel)
@@ -219,7 +221,7 @@ jobs:
           ./linuxdeploy-x86_64.AppImage --appdir AppDir --executable build/Musafir \
             --desktop-file musafir.desktop --icon-file assets/icons/musafir.png \
             --plugin qt --output appimage
-          mv Musafir*.AppImage Musafir-x86_64.AppImage
+          test -f Musafir-x86_64.AppImage || mv Musafir*.AppImage Musafir-x86_64.AppImage
           chmod +x Musafir-x86_64.AppImage
 
       - name: Check the app starts
