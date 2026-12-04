@@ -58,9 +58,10 @@ jobs:
           # Only the SQLite driver is used; the others need client libraries we do not ship.
           Get-ChildItem "$env:QT_ROOT_DIR/plugins/sqldrivers" -Filter *.dll |
             Where-Object { $_.Name -notlike "qsqlite*" } | Remove-Item
-          windeployqt --release --no-translations --no-system-d3d-compiler --no-opengl-sw "$out/Musafir.exe"
+          windeployqt --release --no-translations --no-system-d3d-compiler --no-opengl-sw --no-compiler-runtime "$out/Musafir.exe"
           # Ship the Visual C++ runtime beside the app, so no installer is needed.
           Copy-Item "$env:VCToolsRedistDir/x64/Microsoft.VC143.CRT/*.dll" $out
+          if (Test-Path "$out/vc_redist.x64.exe") { throw "vc_redist.x64.exe should not be in the package" }
           Get-ChildItem $out -Recurse | Select-Object -ExpandProperty FullName
 
       # Hide the runner's Qt, so the app must start from the bundled files alone.
