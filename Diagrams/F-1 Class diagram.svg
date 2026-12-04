@@ -1,0 +1,643 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2660" height="2040" viewBox="0 0 2660 2040" font-family="Arial">
+<title>F-1 Class diagram</title>
+<rect width="2660" height="2040" fill="#FFFFFF"/>
+<defs><marker id="open" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#2F4A66" stroke-width="1.3"/></marker><marker id="tri" markerWidth="16" markerHeight="14" refX="15" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L15,7 L1,13 z" fill="#FFFFFF" stroke="#2F4A66" stroke-width="1.3"/></marker><marker id="dia" markerWidth="18" markerHeight="10" refX="1" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,5 L9,1 L17,5 L9,9 z" fill="#2F4A66" stroke="#2F4A66" stroke-width="1"/></marker></defs>
+<rect x="10" y="1442" width="2640" height="585" fill="none" stroke="#9AA6B2" stroke-width="1" stroke-dasharray="8,5"/>
+<text transform="translate(30,1734.5) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#4A5868">Entity and domain classes · business logic layer</text>
+<rect x="10" y="1092" width="2640" height="330" fill="none" stroke="#9AA6B2" stroke-width="1" stroke-dasharray="8,5"/>
+<text transform="translate(30,1257.0) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#4A5868">Data access · data layer</text>
+<rect x="10" y="722" width="2640" height="320" fill="none" stroke="#9AA6B2" stroke-width="1" stroke-dasharray="8,5"/>
+<text transform="translate(30,882.0) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#4A5868">Control classes · business logic layer</text>
+<rect x="10" y="15" width="2640" height="700" fill="none" stroke="#9AA6B2" stroke-width="1" stroke-dasharray="8,5"/>
+<text transform="translate(30,365.0) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#4A5868">Boundary classes · presentation layer</text>
+<path d="M438.0,260 L438.0,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M589.0,260 L589.0,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M796.5,260 L796.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M1052.5,260 L1052.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M1595.0,260 L1595.0,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M1766.5,260 L1766.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M1948.5,260 L1948.5,220 L1176.0,220 L1176.0,131" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M2046,90 L1236,90" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M2126,204 L2126,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M186,174 L186,520 L336,520" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M416,361 L416,470" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M766,389 L766,470" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M827,495 L1186,495" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M827,578 L1336,578" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1146,404 L1146,430 L1236,430 L1236,470" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1169,300 L1376,300 L1376,470" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1736,389 L1736,470" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M136,174 L136,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M406,599 L406,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M486,361 L486,440 L531,440 L531,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M586,359 L586,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M946,404 L946,650 L636,650 L636,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M961,404 L961,670 L916,670 L916,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1086,404 L1086,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M851,389 L851,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M771,584 L771,690 L1056,690 L1056,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1516,614 L1516,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1636,331 L1636,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1776,599 L1776,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1826,389 L1826,440 L1871,440 L1871,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1936,391 L1936,740" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1396,780 L1330,780" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1416,841 L1416,1020 L856,1020 L856,841" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1626,841 L1626,1110 L2476,1110 L2476,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M196,826 L196,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M396,901 L396,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M796,841 L796,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1056,1006 L1056,1040 L336,1040 L336,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1076,1006 L1076,1060 L886,1060 L886,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1136,1006 L1136,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1296,1006 L1296,1050 L1486,1050 L1486,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1236,1006 L1236,1085 L1336,1085 L1336,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1536,841 L1536,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1736,961 L1736,1095 L901,1095 L901,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1756,961 L1756,1070 L1246,1070 L1246,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1796,961 L1796,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M1946,961 L1946,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M2186,841 L2186,1130" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)" marker-start="url(#dia)"/>
+<path d="M293.0,1279 L293.0,1400 L2506,1400 L2506,1307" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M771.5,1369 L771.5,1400 L2506,1400 L2506,1307" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1128.0,1339 L1128.0,1400 L2506,1400 L2506,1307" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1345.5,1217 L1345.5,1400 L2506,1400 L2506,1307" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1547.0,1249 L1547.0,1400 L2506,1400 L2506,1307" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M1812.0,1234 L1812.0,1400 L2506,1400 L2506,1307" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M2017.0,1219 L2017.0,1400 L2506,1400 L2506,1307" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M2261.5,1249 L2261.5,1400 L2506,1400 L2506,1307" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M416,1279 L416,1470 L436,1470 L436,1500" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M356,1540 L292,1540" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<path d="M129.5,1710 L129.5,1680 L184.0,1680 L184.0,1659" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M289.5,1710 L289.5,1680 L184.0,1680 L184.0,1659" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M449.5,1710 L449.5,1680 L184.0,1680 L184.0,1659" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M824,1540 L896,1540" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)"/>
+<path d="M896,1730 L523,1730" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)"/>
+<path d="M1142,1540 L1226,1540" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)"/>
+<path d="M1236,1719 L1236,1790" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)"/>
+<path d="M1336,1719 L1336,1790" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)"/>
+<path d="M1019,1764 L1019,1830" fill="none" stroke="#2F4A66" stroke-width="1.3" marker-end="url(#open)"/>
+<path d="M449,1794 L449,1860" fill="none" stroke="#2F4A66" stroke-width="1.3"/>
+<path d="M1602.0,1670 L1602.0,1630 L1822.0,1630 L1822.0,1591" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#tri)"/>
+<path d="M1832.0,1670 L1832.0,1630 L1822.0,1630 L1822.0,1591" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#tri)"/>
+<path d="M2062.0,1670 L2062.0,1630 L1822.0,1630 L1822.0,1591" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#tri)"/>
+<path d="M1657,820 L1681,820 L1681,1470 L1756,1470 L1756,1500" fill="none" stroke="#2F4A66" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="106" y="60" width="206" height="114" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="209.0" y="75.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="209.0" y="91.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">LoginWindow</text>
+<line x1="106" y1="98" x2="312" y2="98" stroke="#181818" stroke-width="1"/>
+<text x="114.0" y="113.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-user : shared_ptr&lt;User&gt;</text>
+<line x1="106" y1="121" x2="312" y2="121" stroke="#181818" stroke-width="1"/>
+<text x="114.0" y="136.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+user() : shared_ptr&lt;User&gt; {query}</text>
+<text x="114.0" y="151.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onLogin()</text>
+<text x="114.0" y="166.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onRegister()</text>
+<rect x="1116" y="60" width="120" height="71" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1176.0" y="75.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="1176.0" y="91.0" font-size="13" font-weight="bold" font-style="italic" text-decoration="none" text-anchor="middle" fill="#000000">Panel</text>
+<line x1="1116" y1="98" x2="1236" y2="98" stroke="#181818" stroke-width="1"/>
+<line x1="1116" y1="108" x2="1236" y2="108" stroke="#181818" stroke-width="1"/>
+<text x="1124.0" y="123.0" font-size="12" font-weight="normal" font-style="italic" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<rect x="2046" y="60" width="200" height="144" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="2146.0" y="75.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="2146.0" y="91.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">MainWindow</text>
+<line x1="2046" y1="98" x2="2246" y2="98" stroke="#181818" stroke-width="1"/>
+<text x="2054.0" y="113.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-user : shared_ptr&lt;User&gt;</text>
+<text x="2054.0" y="128.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-logoutRequested : bool</text>
+<line x1="2046" y1="136" x2="2246" y2="136" stroke="#181818" stroke-width="1"/>
+<text x="2054.0" y="151.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+logoutRequested() : bool {query}</text>
+<text x="2054.0" y="166.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-buildTabs()</text>
+<text x="2054.0" y="181.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onTabChanged(index)</text>
+<text x="2054.0" y="196.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-showPromotion()</text>
+<rect x="376" y="260" width="124" height="101" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="438.0" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="438.0" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">CustomersPanel</text>
+<line x1="376" y1="298" x2="500" y2="298" stroke="#181818" stroke-width="1"/>
+<line x1="376" y1="308" x2="500" y2="308" stroke="#181818" stroke-width="1"/>
+<text x="384.0" y="323.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<text x="384.0" y="338.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onAdd()</text>
+<text x="384.0" y="353.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onEdit()</text>
+<rect x="536" y="260" width="106" height="99" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="589.0" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="589.0" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">ProfilePanel</text>
+<line x1="536" y1="298" x2="642" y2="298" stroke="#181818" stroke-width="1"/>
+<text x="544.0" y="313.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
+<line x1="536" y1="321" x2="642" y2="321" stroke="#181818" stroke-width="1"/>
+<text x="544.0" y="336.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<text x="544.0" y="351.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onSave()</text>
+<rect x="726" y="260" width="141" height="129" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="796.5" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="796.5" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">FlightSearchPanel</text>
+<line x1="726" y1="298" x2="867" y2="298" stroke="#181818" stroke-width="1"/>
+<text x="734.0" y="313.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
+<text x="734.0" y="328.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-flights : vector&lt;Flight&gt;</text>
+<line x1="726" y1="336" x2="867" y2="336" stroke="#181818" stroke-width="1"/>
+<text x="734.0" y="351.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<text x="734.0" y="366.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onClear()</text>
+<text x="734.0" y="381.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onBook()</text>
+<rect x="936" y="260" width="233" height="144" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1052.5" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="1052.5" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">ReservationsPanel</text>
+<line x1="936" y1="298" x2="1169" y2="298" stroke="#181818" stroke-width="1"/>
+<text x="944.0" y="313.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
+<line x1="936" y1="321" x2="1169" y2="321" stroke="#181818" stroke-width="1"/>
+<text x="944.0" y="336.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<text x="944.0" y="351.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-selectedReservation(reservation) : bool</text>
+<text x="944.0" y="366.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onViewConfirmation()</text>
+<text x="944.0" y="381.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onModifySeats()</text>
+<text x="944.0" y="396.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onCancel()</text>
+<rect x="1536" y="260" width="118" height="71" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1595.0" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="1595.0" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">PaymentsPanel</text>
+<line x1="1536" y1="298" x2="1654" y2="298" stroke="#181818" stroke-width="1"/>
+<line x1="1536" y1="308" x2="1654" y2="308" stroke="#181818" stroke-width="1"/>
+<text x="1544.0" y="323.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<rect x="1696" y="260" width="141" height="129" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1766.5" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="1766.5" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">FlightsAdminPanel</text>
+<line x1="1696" y1="298" x2="1837" y2="298" stroke="#181818" stroke-width="1"/>
+<text x="1704.0" y="313.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-flights : vector&lt;Flight&gt;</text>
+<line x1="1696" y1="321" x2="1837" y2="321" stroke="#181818" stroke-width="1"/>
+<text x="1704.0" y="336.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<text x="1704.0" y="351.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onAdd()</text>
+<text x="1704.0" y="366.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onEdit()</text>
+<text x="1704.0" y="381.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onRemove()</text>
+<rect x="1876" y="260" width="145" height="131" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1948.5" y="275.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="1948.5" y="291.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">RoutesAircraftPanel</text>
+<line x1="1876" y1="298" x2="2021" y2="298" stroke="#181818" stroke-width="1"/>
+<line x1="1876" y1="308" x2="2021" y2="308" stroke="#181818" stroke-width="1"/>
+<text x="1884.0" y="323.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+refresh()</text>
+<text x="1884.0" y="338.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onAddRoute()</text>
+<text x="1884.0" y="353.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onRemoveRoute()</text>
+<text x="1884.0" y="368.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onAddAircraft()</text>
+<text x="1884.0" y="383.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onRemoveAircraft()</text>
+<rect x="336" y="470" width="180" height="129" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="426.0" y="485.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="426.0" y="501.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">CustomerDialog</text>
+<line x1="336" y1="508" x2="516" y2="508" stroke="#181818" stroke-width="1"/>
+<text x="344.0" y="523.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-isNew : bool</text>
+<text x="344.0" y="538.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
+<line x1="336" y1="546" x2="516" y2="546" stroke="#181818" stroke-width="1"/>
+<text x="344.0" y="561.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+username() : QString {query}</text>
+<text x="344.0" y="576.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-buildForm()</text>
+<text x="344.0" y="591.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onSave()</text>
+<rect x="716" y="470" width="111" height="114" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="771.5" y="485.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="771.5" y="501.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">BookingDialog</text>
+<line x1="716" y1="508" x2="827" y2="508" stroke="#181818" stroke-width="1"/>
+<text x="724.0" y="523.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-flight : Flight</text>
+<text x="724.0" y="538.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
+<line x1="716" y1="546" x2="827" y2="546" stroke="#181818" stroke-width="1"/>
+<text x="724.0" y="561.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-updateTotal()</text>
+<text x="724.0" y="576.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onContinue()</text>
+<rect x="1186" y="470" width="139" height="99" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1255.5" y="485.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="1255.5" y="501.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">ConfirmationDialog</text>
+<line x1="1186" y1="508" x2="1325" y2="508" stroke="#181818" stroke-width="1"/>
+<text x="1194.0" y="523.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-text : QString</text>
+<text x="1194.0" y="538.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-code : QString</text>
+<line x1="1186" y1="546" x2="1325" y2="546" stroke="#181818" stroke-width="1"/>
+<text x="1194.0" y="561.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onSave()</text>
+<rect x="1336" y="470" width="257" height="144" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1464.5" y="485.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="1464.5" y="501.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">PaymentDialog</text>
+<line x1="1336" y1="508" x2="1593" y2="508" stroke="#181818" stroke-width="1"/>
+<text x="1344.0" y="523.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-reservationId : int</text>
+<text x="1344.0" y="538.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-amount : double</text>
+<text x="1344.0" y="553.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-newSeats : int</text>
+<line x1="1336" y1="561" x2="1593" y2="561" stroke="#181818" stroke-width="1"/>
+<text x="1344.0" y="576.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-createStrategy()</text>
+<text x="1344.0" y="591.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : unique_ptr&lt;PaymentStrategy&gt; {query}</text>
+<text x="1344.0" y="606.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onPay()</text>
+<rect x="1696" y="470" width="155" height="129" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1773.5" y="485.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«boundary»</text>
+<text x="1773.5" y="501.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">FlightDialog</text>
+<line x1="1696" y1="508" x2="1851" y2="508" stroke="#181818" stroke-width="1"/>
+<text x="1704.0" y="523.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-flightId : int</text>
+<text x="1704.0" y="538.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-routes : vector&lt;Route&gt;</text>
+<text x="1704.0" y="553.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-aircraft : vector&lt;Aircraft&gt;</text>
+<line x1="1696" y1="561" x2="1851" y2="561" stroke="#181818" stroke-width="1"/>
+<text x="1704.0" y="576.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-buildForm()</text>
+<text x="1704.0" y="591.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-onSave()</text>
+<rect x="96" y="740" width="204" height="86" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="198.0" y="755.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«control»</text>
+<text x="198.0" y="771.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">LoginController</text>
+<line x1="96" y1="778" x2="300" y2="778" stroke="#181818" stroke-width="1"/>
+<line x1="96" y1="788" x2="300" y2="788" stroke="#181818" stroke-width="1"/>
+<text x="104.0" y="803.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+login(username, password, error)</text>
+<text x="104.0" y="818.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : shared_ptr&lt;User&gt;</text>
+<rect x="370" y="740" width="292" height="161" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="516.0" y="755.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«control»</text>
+<text x="516.0" y="771.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">CustomerController</text>
+<line x1="370" y1="778" x2="662" y2="778" stroke="#181818" stroke-width="1"/>
+<line x1="370" y1="788" x2="662" y2="788" stroke="#181818" stroke-width="1"/>
+<text x="378.0" y="803.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+registerCustomer(username, password, fullName,</text>
+<text x="378.0" y="818.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    email, phone, address, error) : bool</text>
+<text x="378.0" y="833.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+updateCustomer(customer, error) : bool</text>
+<text x="378.0" y="848.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findCustomers(text) : vector&lt;Customer&gt;</text>
+<text x="378.0" y="863.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findCustomer(id, found) : Customer</text>
+<text x="378.0" y="878.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-validateDetails(fullName, email, phone,</text>
+<text x="378.0" y="893.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    error) : bool</text>
+<rect x="736" y="740" width="230" height="101" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="851.0" y="755.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«control»</text>
+<text x="851.0" y="771.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">FlightSearchController</text>
+<line x1="736" y1="778" x2="966" y2="778" stroke="#181818" stroke-width="1"/>
+<line x1="736" y1="788" x2="966" y2="788" stroke="#181818" stroke-width="1"/>
+<text x="744.0" y="803.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+searchFlights(origin, destination, date,</text>
+<text x="744.0" y="818.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    airline) : vector&lt;Flight&gt;</text>
+<text x="744.0" y="833.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findFlight(flightId, found) : Flight</text>
+<rect x="1036" y="740" width="294" height="266" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1183.0" y="755.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«control»</text>
+<text x="1183.0" y="771.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">BookingController</text>
+<line x1="1036" y1="778" x2="1330" y2="778" stroke="#181818" stroke-width="1"/>
+<line x1="1036" y1="788" x2="1330" y2="788" stroke="#181818" stroke-width="1"/>
+<text x="1044.0" y="803.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+createReservation(customerId, flightId, seats,</text>
+<text x="1044.0" y="818.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    reservation, error) : bool</text>
+<text x="1044.0" y="833.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+confirmReservation(reservationId, error) : bool</text>
+<text x="1044.0" y="848.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+cancelReservation(reservationId, error) : bool</text>
+<text x="1044.0" y="863.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+checkSeatChange(reservationId, newSeats,</text>
+<text x="1044.0" y="878.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    priceDifference, error) : bool</text>
+<text x="1044.0" y="893.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+modifySeats(reservationId, newSeats, error) : bool</text>
+<text x="1044.0" y="908.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+reservationsOfCustomer(customerId)</text>
+<text x="1044.0" y="923.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : vector&lt;Reservation&gt;</text>
+<text x="1044.0" y="938.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+allReservations() : vector&lt;Reservation&gt;</text>
+<text x="1044.0" y="953.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findReservation(reservationId, found)</text>
+<text x="1044.0" y="968.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : Reservation</text>
+<text x="1044.0" y="983.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+buildConfirmation(reservation) : QString</text>
+<text x="1044.0" y="998.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-recordRefund(reservationId, amount) : bool</text>
+<rect x="1396" y="740" width="261" height="101" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1526.5" y="755.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«control»</text>
+<text x="1526.5" y="771.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">PaymentController</text>
+<line x1="1396" y1="778" x2="1657" y2="778" stroke="#181818" stroke-width="1"/>
+<line x1="1396" y1="788" x2="1657" y2="788" stroke="#181818" stroke-width="1"/>
+<text x="1404.0" y="803.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+processPayment(reservationId, amount,</text>
+<text x="1404.0" y="818.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    strategy, message, newSeats = 0) : bool</text>
+<text x="1404.0" y="833.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+allPayments() : vector&lt;Payment&gt;</text>
+<rect x="1714" y="740" width="250" height="221" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1839.0" y="755.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«control»</text>
+<text x="1839.0" y="771.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">FlightManagementController</text>
+<line x1="1714" y1="778" x2="1964" y2="778" stroke="#181818" stroke-width="1"/>
+<line x1="1714" y1="788" x2="1964" y2="788" stroke="#181818" stroke-width="1"/>
+<text x="1722.0" y="803.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+allFlights() : vector&lt;Flight&gt;</text>
+<text x="1722.0" y="818.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+addFlight(flight, error) : bool</text>
+<text x="1722.0" y="833.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+updateFlight(flight, error) : bool</text>
+<text x="1722.0" y="848.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+removeFlight(flightId, error) : bool</text>
+<text x="1722.0" y="863.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+allRoutes() : vector&lt;Route&gt;</text>
+<text x="1722.0" y="878.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+addRoute(origin, destination, error) : bool</text>
+<text x="1722.0" y="893.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+removeRoute(routeId, error) : bool</text>
+<text x="1722.0" y="908.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+allAircraft() : vector&lt;Aircraft&gt;</text>
+<text x="1722.0" y="923.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+addAircraft(model, totalSeats, error) : bool</text>
+<text x="1722.0" y="938.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+removeAircraft(aircraftId, error) : bool</text>
+<text x="1722.0" y="953.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-validateFlight(flight, error) : bool</text>
+<rect x="2034" y="740" width="253" height="101" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="2160.5" y="755.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«control»</text>
+<text x="2160.5" y="771.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">PromotionController</text>
+<line x1="2034" y1="778" x2="2287" y2="778" stroke="#181818" stroke-width="1"/>
+<line x1="2034" y1="788" x2="2287" y2="788" stroke="#181818" stroke-width="1"/>
+<text x="2042.0" y="803.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+selectMonthlyPromotion(today)</text>
+<text x="2042.0" y="818.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+promotionForCustomer(customerId, today,</text>
+<text x="2042.0" y="833.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    promotion) : bool</text>
+<rect x="2357" y="740" width="192" height="189" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="2453.0" y="755.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«control»</text>
+<text x="2453.0" y="771.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">SessionContext</text>
+<line x1="2357" y1="778" x2="2549" y2="778" stroke="#181818" stroke-width="1"/>
+<text x="2365.0" y="793.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">-current : shared_ptr&lt;User&gt;</text>
+<line x1="2357" y1="801" x2="2549" y2="801" stroke="#181818" stroke-width="1"/>
+<text x="2365.0" y="816.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+begin(user)</text>
+<text x="2365.0" y="831.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+end()</text>
+<text x="2365.0" y="846.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+isCustomer() : bool</text>
+<text x="2365.0" y="861.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+isAgent() : bool</text>
+<text x="2365.0" y="876.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+isAdmin() : bool</text>
+<text x="2365.0" y="891.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+isGuest() : bool</text>
+<text x="2365.0" y="906.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+ownsCustomer(id) : bool</text>
+<text x="2365.0" y="921.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+canManageCustomer(id) : bool</text>
+<rect x="156" y="1130" width="274" height="149" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="293.0" y="1148.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">UserRepository</text>
+<line x1="156" y1="1156" x2="430" y2="1156" stroke="#181818" stroke-width="1"/>
+<line x1="156" y1="1166" x2="430" y2="1166" stroke="#181818" stroke-width="1"/>
+<text x="164.0" y="1181.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findByUsername(username, passwordHash)</text>
+<text x="164.0" y="1196.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : shared_ptr&lt;User&gt;</text>
+<text x="164.0" y="1211.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+usernameExists(username) : bool</text>
+<text x="164.0" y="1226.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+insertCustomer(customer, passwordHash) : int</text>
+<text x="164.0" y="1241.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+updateCustomer(customer) : bool</text>
+<text x="164.0" y="1256.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findCustomers(text) : vector&lt;Customer&gt;</text>
+<text x="164.0" y="1271.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findCustomerById(id, found) : Customer</text>
+<rect x="636" y="1130" width="271" height="239" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="771.5" y="1148.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">FlightRepository</text>
+<line x1="636" y1="1156" x2="907" y2="1156" stroke="#181818" stroke-width="1"/>
+<line x1="636" y1="1166" x2="907" y2="1166" stroke="#181818" stroke-width="1"/>
+<text x="644.0" y="1181.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+search(origin, destination, date, airline,</text>
+<text x="644.0" y="1196.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    upcomingOnly) : vector&lt;Flight&gt;</text>
+<text x="644.0" y="1211.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findById(id, found, includeInactive = true)</text>
+<text x="644.0" y="1226.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : Flight</text>
+<text x="644.0" y="1241.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+insert(flight) : int</text>
+<text x="644.0" y="1256.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+update(flight) : bool</text>
+<text x="644.0" y="1271.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+updateAvailableSeats(flightId, availableSeats)</text>
+<text x="644.0" y="1286.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : bool</text>
+<text x="644.0" y="1301.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+remove(flightId) : bool</text>
+<text x="644.0" y="1316.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+deactivate(flightId) : bool</text>
+<text x="644.0" y="1331.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+countByRoute(routeId) : int</text>
+<text x="644.0" y="1346.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+countByAircraft(aircraftId) : int</text>
+<text x="644.0" y="1361.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-readFlight(query) : Flight</text>
+<rect x="996" y="1130" width="264" height="209" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1128.0" y="1148.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">ReservationRepository</text>
+<line x1="996" y1="1156" x2="1260" y2="1156" stroke="#181818" stroke-width="1"/>
+<line x1="996" y1="1166" x2="1260" y2="1166" stroke="#181818" stroke-width="1"/>
+<text x="1004.0" y="1181.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+insert(reservation) : int</text>
+<text x="1004.0" y="1196.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findById(id, found) : Reservation</text>
+<text x="1004.0" y="1211.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findByCustomer(customerId)</text>
+<text x="1004.0" y="1226.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : vector&lt;Reservation&gt;</text>
+<text x="1004.0" y="1241.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findAll() : vector&lt;Reservation&gt;</text>
+<text x="1004.0" y="1256.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+updateStatus(reservationId, status) : bool</text>
+<text x="1004.0" y="1271.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+updateSeats(reservationId, seats, totalPrice)</text>
+<text x="1004.0" y="1286.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : bool</text>
+<text x="1004.0" y="1301.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+bookedSeats(flightId) : int</text>
+<text x="1004.0" y="1316.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+countByFlight(flightId) : int</text>
+<text x="1004.0" y="1331.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-readReservation(query) : Reservation</text>
+<rect x="1276" y="1130" width="139" height="87" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1345.5" y="1148.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">BookingSavepoint</text>
+<line x1="1276" y1="1156" x2="1415" y2="1156" stroke="#181818" stroke-width="1"/>
+<text x="1284.0" y="1171.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-active : bool</text>
+<line x1="1276" y1="1179" x2="1415" y2="1179" stroke="#181818" stroke-width="1"/>
+<text x="1284.0" y="1194.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+ready() : bool {query}</text>
+<text x="1284.0" y="1209.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+commit() : bool</text>
+<rect x="1446" y="1130" width="202" height="119" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1547.0" y="1148.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">PaymentRepository</text>
+<line x1="1446" y1="1156" x2="1648" y2="1156" stroke="#181818" stroke-width="1"/>
+<line x1="1446" y1="1166" x2="1648" y2="1166" stroke="#181818" stroke-width="1"/>
+<text x="1454.0" y="1181.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+insert(payment) : int</text>
+<text x="1454.0" y="1196.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findAll() : vector&lt;Payment&gt;</text>
+<text x="1454.0" y="1211.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findByReservation(reservationId)</text>
+<text x="1454.0" y="1226.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">    : vector&lt;Payment&gt;</text>
+<text x="1454.0" y="1241.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-readPayment(query) : Payment</text>
+<rect x="1716" y="1130" width="192" height="104" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1812.0" y="1148.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">RouteRepository</text>
+<line x1="1716" y1="1156" x2="1908" y2="1156" stroke="#181818" stroke-width="1"/>
+<line x1="1716" y1="1166" x2="1908" y2="1166" stroke="#181818" stroke-width="1"/>
+<text x="1724.0" y="1181.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findAll() : vector&lt;Route&gt;</text>
+<text x="1724.0" y="1196.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+exists(origin, destination) : bool</text>
+<text x="1724.0" y="1211.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+insert(route) : int</text>
+<text x="1724.0" y="1226.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+remove(routeId) : bool</text>
+<rect x="1936" y="1130" width="162" height="89" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="2017.0" y="1148.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">AircraftRepository</text>
+<line x1="1936" y1="1156" x2="2098" y2="1156" stroke="#181818" stroke-width="1"/>
+<line x1="1936" y1="1166" x2="2098" y2="1166" stroke="#181818" stroke-width="1"/>
+<text x="1944.0" y="1181.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findAll() : vector&lt;Aircraft&gt;</text>
+<text x="1944.0" y="1196.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+insert(aircraft) : int</text>
+<text x="1944.0" y="1211.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+remove(aircraftId) : bool</text>
+<rect x="2126" y="1130" width="271" height="119" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="2261.5" y="1148.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">PromotionRepository</text>
+<line x1="2126" y1="1156" x2="2397" y2="1156" stroke="#181818" stroke-width="1"/>
+<line x1="2126" y1="1166" x2="2397" y2="1166" stroke="#181818" stroke-width="1"/>
+<text x="2134.0" y="1181.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findAll() : vector&lt;Promotion&gt;</text>
+<text x="2134.0" y="1196.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+findForMonth(yearMonth, found) : Promotion</text>
+<text x="2134.0" y="1211.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+saveForMonth(yearMonth, promotionId) : bool</text>
+<text x="2134.0" y="1226.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+hasSeen(customerId, yearMonth) : bool</text>
+<text x="2134.0" y="1241.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+markSeen(customerId, yearMonth) : bool</text>
+<rect x="2416" y="1130" width="222" height="177" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="2527.0" y="1148.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">Database</text>
+<line x1="2416" y1="1156" x2="2638" y2="1156" stroke="#181818" stroke-width="1"/>
+<text x="2424.0" y="1171.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-lastError : QString</text>
+<line x1="2416" y1="1179" x2="2638" y2="1179" stroke="#181818" stroke-width="1"/>
+<text x="2424.0" y="1194.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+instance() : Database&amp;</text>
+<text x="2424.0" y="1209.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+open(filePath) : bool</text>
+<text x="2424.0" y="1224.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+close()</text>
+<text x="2424.0" y="1239.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+connection() : QSqlDatabase {query}</text>
+<text x="2424.0" y="1254.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+lastError() : QString {query}</text>
+<text x="2424.0" y="1269.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-createTables() : bool</text>
+<text x="2424.0" y="1284.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-seedData() : bool</text>
+<text x="2424.0" y="1299.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-run(sql) : bool</text>
+<rect x="76" y="1500" width="216" height="159" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="184.0" y="1515.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="184.0" y="1531.0" font-size="13" font-weight="bold" font-style="italic" text-decoration="none" text-anchor="middle" fill="#000000">User</text>
+<line x1="76" y1="1538" x2="292" y2="1538" stroke="#181818" stroke-width="1"/>
+<text x="84.0" y="1553.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-id : int</text>
+<text x="84.0" y="1568.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-username : QString</text>
+<text x="84.0" y="1583.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-fullName : QString</text>
+<text x="84.0" y="1598.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-email : QString</text>
+<text x="84.0" y="1613.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-phone : QString</text>
+<line x1="76" y1="1621" x2="292" y2="1621" stroke="#181818" stroke-width="1"/>
+<text x="84.0" y="1636.0" font-size="12" font-weight="normal" font-style="italic" text-decoration="none" text-anchor="start" fill="#000000">+role() : QString {query}</text>
+<text x="84.0" y="1651.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+hashPassword(password) : QString</text>
+<rect x="356" y="1500" width="275" height="74" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="493.5" y="1518.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">UserFactory</text>
+<line x1="356" y1="1526" x2="631" y2="1526" stroke="#181818" stroke-width="1"/>
+<line x1="356" y1="1536" x2="631" y2="1536" stroke="#181818" stroke-width="1"/>
+<text x="364.0" y="1551.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+create(role, id, username, fullName,</text>
+<text x="364.0" y="1566.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">    email, phone, address) : shared_ptr&lt;User&gt;</text>
+<rect x="56" y="1710" width="147" height="71" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="129.5" y="1725.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="129.5" y="1741.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">FlightAgent</text>
+<line x1="56" y1="1748" x2="203" y2="1748" stroke="#181818" stroke-width="1"/>
+<line x1="56" y1="1758" x2="203" y2="1758" stroke="#181818" stroke-width="1"/>
+<text x="64.0" y="1773.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+role() : QString {query}</text>
+<rect x="216" y="1710" width="147" height="71" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="289.5" y="1725.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="289.5" y="1741.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">Administrator</text>
+<line x1="216" y1="1748" x2="363" y2="1748" stroke="#181818" stroke-width="1"/>
+<line x1="216" y1="1758" x2="363" y2="1758" stroke="#181818" stroke-width="1"/>
+<text x="224.0" y="1773.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+role() : QString {query}</text>
+<rect x="376" y="1710" width="147" height="84" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="449.5" y="1725.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="449.5" y="1741.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">Customer</text>
+<line x1="376" y1="1748" x2="523" y2="1748" stroke="#181818" stroke-width="1"/>
+<text x="384.0" y="1763.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-address : QString</text>
+<line x1="376" y1="1771" x2="523" y2="1771" stroke="#181818" stroke-width="1"/>
+<text x="384.0" y="1786.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+role() : QString {query}</text>
+<rect x="383" y="1860" width="133" height="101" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="449.5" y="1875.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="449.5" y="1891.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">Promotion</text>
+<line x1="383" y1="1898" x2="516" y2="1898" stroke="#181818" stroke-width="1"/>
+<text x="391.0" y="1913.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-id : int</text>
+<text x="391.0" y="1928.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-title : QString</text>
+<text x="391.0" y="1943.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-description : QString</text>
+<line x1="383" y1="1951" x2="516" y2="1951" stroke="#181818" stroke-width="1"/>
+<rect x="648" y="1500" width="176" height="174" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="736.0" y="1515.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="736.0" y="1531.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">Payment</text>
+<line x1="648" y1="1538" x2="824" y2="1538" stroke="#181818" stroke-width="1"/>
+<text x="656.0" y="1553.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-id : int</text>
+<text x="656.0" y="1568.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-reservationId : int</text>
+<text x="656.0" y="1583.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-amount : double</text>
+<text x="656.0" y="1598.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-method : QString</text>
+<text x="656.0" y="1613.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-account : QString</text>
+<text x="656.0" y="1628.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-status : QString</text>
+<text x="656.0" y="1643.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-paidOn : QDateTime</text>
+<line x1="648" y1="1651" x2="824" y2="1651" stroke="#181818" stroke-width="1"/>
+<text x="656.0" y="1666.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+isCompleted() : bool {query}</text>
+<rect x="896" y="1500" width="246" height="264" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1019.0" y="1515.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="1019.0" y="1531.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">Reservation</text>
+<line x1="896" y1="1538" x2="1142" y2="1538" stroke="#181818" stroke-width="1"/>
+<text x="904.0" y="1553.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-id : int</text>
+<text x="904.0" y="1568.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-customerId : int</text>
+<text x="904.0" y="1583.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-flightId : int</text>
+<text x="904.0" y="1598.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-seats : int</text>
+<text x="904.0" y="1613.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-totalPrice : double</text>
+<text x="904.0" y="1628.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-status : ReservationStatus</text>
+<text x="904.0" y="1643.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-bookedOn : QDateTime</text>
+<line x1="896" y1="1651" x2="1142" y2="1651" stroke="#181818" stroke-width="1"/>
+<text x="904.0" y="1666.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+isPending() : bool {query}</text>
+<text x="904.0" y="1681.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+isConfirmed() : bool {query}</text>
+<text x="904.0" y="1696.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+isCancelled() : bool {query}</text>
+<text x="904.0" y="1711.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+confirmationCode() : QString {query}</text>
+<text x="904.0" y="1726.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+statusText() : QString {query}</text>
+<text x="904.0" y="1741.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+statusToText(status) : QString</text>
+<text x="904.0" y="1756.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="underline" text-anchor="start" fill="#000000">+statusFromText(text) : ReservationStatus</text>
+<rect x="951" y="1830" width="135" height="101" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1018.5" y="1845.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«enumeration»</text>
+<text x="1018.5" y="1861.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">ReservationStatus</text>
+<line x1="951" y1="1868" x2="1086" y2="1868" stroke="#181818" stroke-width="1"/>
+<text x="959.0" y="1883.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">Pending</text>
+<text x="959.0" y="1898.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">Confirmed</text>
+<text x="959.0" y="1913.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">Cancelled</text>
+<line x1="951" y1="1921" x2="1086" y2="1921" stroke="#181818" stroke-width="1"/>
+<rect x="1226" y="1500" width="194" height="219" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1323.0" y="1515.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="1323.0" y="1531.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">Flight</text>
+<line x1="1226" y1="1538" x2="1420" y2="1538" stroke="#181818" stroke-width="1"/>
+<text x="1234.0" y="1553.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-id : int</text>
+<text x="1234.0" y="1568.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-flightNumber : QString</text>
+<text x="1234.0" y="1583.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-airline : QString</text>
+<text x="1234.0" y="1598.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-departure : QDateTime</text>
+<text x="1234.0" y="1613.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-arrival : QDateTime</text>
+<text x="1234.0" y="1628.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-price : double</text>
+<text x="1234.0" y="1643.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-availableSeats : int</text>
+<line x1="1226" y1="1651" x2="1420" y2="1651" stroke="#181818" stroke-width="1"/>
+<text x="1234.0" y="1666.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+hasSeats(count) : bool {query}</text>
+<text x="1234.0" y="1681.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+hasDeparted() : bool {query}</text>
+<text x="1234.0" y="1696.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+durationText() : QString {query}</text>
+<text x="1234.0" y="1711.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+summary() : QString {query}</text>
+<rect x="1156" y="1790" width="152" height="114" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1232.0" y="1805.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="1232.0" y="1821.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">Route</text>
+<line x1="1156" y1="1828" x2="1308" y2="1828" stroke="#181818" stroke-width="1"/>
+<text x="1164.0" y="1843.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-id : int</text>
+<text x="1164.0" y="1858.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-origin : QString</text>
+<text x="1164.0" y="1873.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-destination : QString</text>
+<line x1="1156" y1="1881" x2="1308" y2="1881" stroke="#181818" stroke-width="1"/>
+<text x="1164.0" y="1896.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+label() : QString {query}</text>
+<rect x="1321" y="1790" width="152" height="114" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1397.0" y="1805.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«entity»</text>
+<text x="1397.0" y="1821.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">Aircraft</text>
+<line x1="1321" y1="1828" x2="1473" y2="1828" stroke="#181818" stroke-width="1"/>
+<text x="1329.0" y="1843.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-id : int</text>
+<text x="1329.0" y="1858.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-model : QString</text>
+<text x="1329.0" y="1873.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-totalSeats : int</text>
+<line x1="1321" y1="1881" x2="1473" y2="1881" stroke="#181818" stroke-width="1"/>
+<text x="1329.0" y="1896.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+label() : QString {query}</text>
+<rect x="1716" y="1500" width="212" height="91" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1822.0" y="1515.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«interface»</text>
+<text x="1822.0" y="1531.0" font-size="13" font-weight="bold" font-style="italic" text-decoration="none" text-anchor="middle" fill="#000000">PaymentStrategy</text>
+<line x1="1716" y1="1538" x2="1928" y2="1538" stroke="#181818" stroke-width="1"/>
+<text x="1724.0" y="1553.0" font-size="12" font-weight="normal" font-style="italic" text-decoration="none" text-anchor="start" fill="#000000">+name() : QString {query}</text>
+<text x="1724.0" y="1568.0" font-size="12" font-weight="normal" font-style="italic" text-decoration="none" text-anchor="start" fill="#000000">+maskedAccount() : QString {query}</text>
+<text x="1724.0" y="1583.0" font-size="12" font-weight="normal" font-style="italic" text-decoration="none" text-anchor="start" fill="#000000">+pay(amount, message) : bool</text>
+<rect x="1496" y="1670" width="212" height="147" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1602.0" y="1688.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">CreditCardPayment</text>
+<line x1="1496" y1="1696" x2="1708" y2="1696" stroke="#181818" stroke-width="1"/>
+<text x="1504.0" y="1711.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-cardNumber : QString</text>
+<text x="1504.0" y="1726.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-holderName : QString</text>
+<text x="1504.0" y="1741.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-expiry : QString</text>
+<text x="1504.0" y="1756.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-cvv : QString</text>
+<line x1="1496" y1="1764" x2="1708" y2="1764" stroke="#181818" stroke-width="1"/>
+<text x="1504.0" y="1779.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+name() : QString {query}</text>
+<text x="1504.0" y="1794.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+maskedAccount() : QString {query}</text>
+<text x="1504.0" y="1809.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+pay(amount, message) : bool</text>
+<rect x="1726" y="1670" width="212" height="117" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="1832.0" y="1688.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">DebitCardPayment</text>
+<line x1="1726" y1="1696" x2="1938" y2="1696" stroke="#181818" stroke-width="1"/>
+<text x="1734.0" y="1711.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-cardNumber : QString</text>
+<text x="1734.0" y="1726.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-pin : QString</text>
+<line x1="1726" y1="1734" x2="1938" y2="1734" stroke="#181818" stroke-width="1"/>
+<text x="1734.0" y="1749.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+name() : QString {query}</text>
+<text x="1734.0" y="1764.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+maskedAccount() : QString {query}</text>
+<text x="1734.0" y="1779.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+pay(amount, message) : bool</text>
+<rect x="1956" y="1670" width="212" height="117" fill="#E2E2F0" stroke="#181818" stroke-width="1.3"/>
+<text x="2062.0" y="1688.0" font-size="13" font-weight="bold" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">PayPalPayment</text>
+<line x1="1956" y1="1696" x2="2168" y2="1696" stroke="#181818" stroke-width="1"/>
+<text x="1964.0" y="1711.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-email : QString</text>
+<text x="1964.0" y="1726.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">-password : QString</text>
+<line x1="1956" y1="1734" x2="2168" y2="1734" stroke="#181818" stroke-width="1"/>
+<text x="1964.0" y="1749.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+name() : QString {query}</text>
+<text x="1964.0" y="1764.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+maskedAccount() : QString {query}</text>
+<text x="1964.0" y="1779.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">+pay(amount, message) : bool</text>
+<text x="2038.0" y="82.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="end" fill="#000000">1</text>
+<text x="1242.0" y="82.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">2..4</text>
+<text x="1636.0" y="82.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">tabs</text>
+<text x="2131.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="196.0" y="510.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«opens»</text>
+<text x="422.0" y="430.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«opens»</text>
+<text x="772.0" y="430.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«opens»</text>
+<text x="1036.0" y="488.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«opens»</text>
+<text x="1036.0" y="571.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«opens»</text>
+<text x="1176.0" y="422.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«opens»</text>
+<text x="1276.0" y="292.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«opens»</text>
+<text x="1742.0" y="430.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«opens»</text>
+<text x="141.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="411.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="536.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="591.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="641.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="921.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1091.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="856.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1061.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1521.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1641.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1781.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1876.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1941.0" y="732.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1363.0" y="772.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«uses»</text>
+<text x="886.0" y="1013.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«uses»</text>
+<line x1="2453" y1="929" x2="2453" y2="945" stroke="#999999" stroke-dasharray="4,3"/>
+<path d="M2326,945 L2616,945 L2626,955 L2626,987 L2326,987 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="2334.0" y="962.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">All controllers except LoginController check</text>
+<text x="2334.0" y="977.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">SessionContext for role and ownership before they act.</text>
+<text x="2470.0" y="1104.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="end" fill="#000000">«uses» transaction</text>
+<text x="201.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="401.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="801.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="341.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="891.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1141.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1491.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1342.0" y="1108.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«uses»</text>
+<text x="1541.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="906.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1251.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1801.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1951.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="2191.0" y="1122.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="2512.0" y="1392.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«uses» connection</text>
+<text x="442.0" y="1488.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«uses»</text>
+<text x="324.0" y="1530.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">«create»</text>
+<text x="830.0" y="1534.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">0..*</text>
+<text x="882.0" y="1534.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="end" fill="#000000">1</text>
+<text x="860.0" y="1554.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">pays for</text>
+<text x="890.0" y="1724.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="end" fill="#000000">0..*</text>
+<text x="537.0" y="1724.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="656.0" y="1744.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">made by</text>
+<text x="1148.0" y="1534.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">0..*</text>
+<text x="1212.0" y="1534.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="end" fill="#000000">1</text>
+<text x="1184.0" y="1554.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">is for</text>
+<text x="1241.0" y="1733.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">0..*</text>
+<text x="1241.0" y="1782.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1206.0" y="1750.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="end" fill="#000000">flies on</text>
+<text x="1341.0" y="1733.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">0..*</text>
+<text x="1341.0" y="1782.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">1</text>
+<text x="1371.0" y="1750.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="middle" fill="#000000">uses</text>
+<text x="1026.0" y="1800.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">status</text>
+<text x="455.0" y="1808.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">0..*</text>
+<text x="455.0" y="1850.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">0..*</text>
+<text x="443.0" y="1824.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="end" fill="#000000">is shown</text>
+<text x="1762.0" y="1488.0" font-size="11" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">«uses»</text>
+<path d="M1981,1500 L2261,1500 L2271,1510 L2271,1557 L1981,1557 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="1989.0" y="1517.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">PaymentDialog::createStrategy() creates</text>
+<text x="1989.0" y="1532.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">the concrete strategy for the chosen</text>
+<text x="1989.0" y="1547.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">method and passes it to processPayment.</text>
+<path d="M2291,1500 L2641,1500 L2651,1510 L2651,1557 L2291,1557 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="2299.0" y="1517.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">Controllers and repositories create and return</text>
+<text x="2299.0" y="1532.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">the entity objects named in their operations.</text>
+<text x="2299.0" y="1547.0" font-size="12" font-weight="normal" font-style="normal" text-decoration="none" text-anchor="start" fill="#000000">Those dependencies are not drawn, for clarity.</text>
+</svg>
