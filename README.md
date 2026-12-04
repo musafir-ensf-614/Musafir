@@ -60,8 +60,18 @@ run `./Musafir-x86_64.AppImage --appimage-extract-and-run`.
 | Flight agent | `agent` | `agent123` |
 | System administrator | `admin` | `admin123` |
 
-Payments are simulated. For a debit payment, use card number
-`1234567812345678` with PIN `1234`.
+## Payments
+
+Payments are simulated: no money is charged, and any details with a valid
+format are accepted.
+
+| Method | What to enter | Example |
+|---|---|---|
+| Credit card | Any 16-digit card number, the name on the card, an expiry date in MM/YY format that has not passed, and a 3-digit CVV | `4111111111111111`, `Test Customer`, `12/30`, `123` |
+| Debit card | Any 16-digit card number and a 4-digit PIN | `1234567812345678`, `1234` |
+| PayPal | Any email address and any password | `customer@example.com`, `password` |
+
+Spaces in a card number are ignored.
 
 ## Where the data is stored
 
