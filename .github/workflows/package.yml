@@ -1,5 +1,6 @@
 # Builds and tests Musafir on Windows, macOS and Linux, then assembles the
-# submission package: the design document, the three executables and a source ZIP.
+# submission package: the design document and diagrams, the three executables
+# and a source ZIP.
 #
 # Run it from the Actions tab ("Run workflow"), or push a tag such as v0.1 to
 # also publish the package as a GitHub Release.
@@ -11,9 +12,9 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
-    paths: ["src/**", "tests/**", "assets/**", "CMakeLists.txt", "README.md", "Musafir_Design_Document.docx", ".github/workflows/package.yml"]
+    paths: ["src/**", "tests/**", "assets/**", "CMakeLists.txt", "README.md", "Musafir_Design_Document.docx", "Musafir_Design_Document.pdf", "Diagrams/**", ".github/workflows/package.yml"]
   pull_request:
-    paths: ["src/**", "tests/**", "assets/**", "CMakeLists.txt", "README.md", "Musafir_Design_Document.docx", ".github/workflows/package.yml"]
+    paths: ["src/**", "tests/**", "assets/**", "CMakeLists.txt", "README.md", "Musafir_Design_Document.docx", "Musafir_Design_Document.pdf", "Diagrams/**", ".github/workflows/package.yml"]
 
 permissions:
   contents: read
@@ -327,7 +328,9 @@ jobs:
           git archive --format=zip --prefix=Musafir_Source/ -o "$PKG/Musafir_Source.zip" HEAD \
             CMakeLists.txt README.md src tests assets
           cp README.md "$PKG/README.md"
-          cp Musafir_Design_Document.docx "$PKG/Musafir_Design_Document.docx"
+          cp Musafir_Design_Document.docx Musafir_Design_Document.pdf "$PKG/"
+          # Only the diagram files tracked in Git (no stray system files).
+          git archive HEAD -- Diagrams ':!Diagrams/.DS_Store' | tar -x -C "$PKG"
           ditto -c -k --keepParent "$PKG" "$PKG.zip"
           unzip -l "$PKG.zip" | grep -v -e "\.dll$" -e "Frameworks/" -e "PlugIns/" | head -60
 
