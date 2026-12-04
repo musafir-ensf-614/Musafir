@@ -63,16 +63,25 @@ jobs:
           Copy-Item "$env:VCToolsRedistDir/x64/Microsoft.VC143.CRT/*.dll" $out
           Get-ChildItem $out -Recurse | Select-Object -ExpandProperty FullName
 
+      # Hide the runner's Qt, so the app must start from the bundled files alone.
       - name: Check the app starts
         shell: pwsh
         run: |
-          $p = Start-Process Musafir-Windows/Musafir.exe -PassThru
-          Start-Sleep 8
-          if ($p.HasExited) { throw "Musafir exited early with code $($p.ExitCode)" }
-          Stop-Process $p
-          Start-Sleep 2
-          if (-not (Test-Path Musafir-Windows/musafir.db)) { throw "musafir.db was not created" }
-          Remove-Item Musafir-Windows/musafir.db
+          $qt = $env:QT_ROOT_DIR
+          Rename-Item $qt "$qt.hidden"
+          Remove-Item Env:QT_PLUGIN_PATH, Env:QML2_IMPORT_PATH -ErrorAction SilentlyContinue
+          $env:PATH = ($env:PATH -split ';' | Where-Object { $_ -notlike "$qt*" }) -join ';'
+          try {
+            $p = Start-Process Musafir-Windows/Musafir.exe -PassThru
+            Start-Sleep 8
+            if ($p.HasExited) { throw "Musafir exited early with code $($p.ExitCode)" }
+            Stop-Process $p
+            Start-Sleep 2
+            if (-not (Test-Path Musafir-Windows/musafir.db)) { throw "musafir.db was not created" }
+            Remove-Item Musafir-Windows/musafir.db
+          } finally {
+            Rename-Item "$qt.hidden" (Split-Path $qt -Leaf)
+          }
 
       - uses: actions/upload-artifact@v4
         with:
@@ -165,7 +174,7 @@ jobs:
           ditto -c -k --keepParent build/Musafir.app "$RUNNER_TEMP/Musafir-notarize.zip"
           xcrun notarytool submit "$RUNNER_TEMP/Musafir-notarize.zip" \
             --key "$RUNNER_TEMP/notary.p8" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID" \
-            --wait --timeout 30m --output-format json | tee "$RUNNER_TEMP/notary.json"
+            --wait --timeout 2h --output-format json | tee "$RUNNER_TEMP/notary.json"
           STATUS=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['status'])" "$RUNNER_TEMP/notary.json")
           if [ "$STATUS" != "Accepted" ]; then
             ID=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['id'])" "$RUNNER_TEMP/notary.json")
@@ -176,9 +185,12 @@ jobs:
           spctl --assess --type execute --verbose build/Musafir.app
           rm "$RUNNER_TEMP/notary.p8"
 
+      # Hide the runner's Qt, so the app must start from the bundled files alone.
       - name: Check the app starts
         run: |
-          build/Musafir.app/Contents/MacOS/Musafir &
+          mv "$QT_ROOT_DIR" "$QT_ROOT_DIR.hidden"
+          trap 'mv "$QT_ROOT_DIR.hidden" "$QT_ROOT_DIR"' EXIT
+          env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH build/Musafir.app/Contents/MacOS/Musafir &
           PID=$!
           sleep 8
           kill -0 $PID || { echo "Musafir exited early"; exit 1; }
@@ -241,9 +253,13 @@ jobs:
       - name: Check the app starts
         env:
           APPIMAGE_EXTRACT_AND_RUN: "1"
+        # Hide the runner's Qt, so the app must start from the bundled files alone.
         run: |
-          xvfb-run -a ./Musafir-x86_64.AppImage &
+          mv "$QT_ROOT_DIR" "$QT_ROOT_DIR.hidden"
+          trap 'mv "$QT_ROOT_DIR.hidden" "$QT_ROOT_DIR"' EXIT
+          env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH -u LD_LIBRARY_PATH xvfb-run -a ./Musafir-x86_64.AppImage &
           sleep 10
+          pgrep -f Musafir-x86_64 >/dev/null || { echo "Musafir exited early"; exit 1; }
           test -f musafir.db || { echo "musafir.db was not created beside the AppImage"; exit 1; }
           pkill -f Musafir-x86_64 || true
           rm -f musafir.db
