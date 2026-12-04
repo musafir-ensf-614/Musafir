@@ -1,9 +1,15 @@
 cmake_minimum_required(VERSION 3.16)
-project(Musafir VERSION 1.0 LANGUAGES CXX)
+# Release builds pass the version from the Git tag (v0.2 gives 0.2); other builds use the default.
+set(MUSAFIR_VERSION "" CACHE STRING "Version shown in the app")
+if(NOT MUSAFIR_VERSION)
+    set(MUSAFIR_VERSION "0.1")
+endif()
+project(Musafir VERSION ${MUSAFIR_VERSION} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets Sql)
 
@@ -17,11 +23,26 @@ add_library(MusafirCore OBJECT ${MUSAFIR_SOURCES})
 target_include_directories(MusafirCore PUBLIC "${CMAKE_SOURCE_DIR}/src")
 target_link_libraries(MusafirCore PUBLIC Qt6::Widgets Qt6::Sql)
 
-add_executable(Musafir src/main.cpp)
+# App icon: a Qt resource for the window icon, plus the file each system shows for the app.
+set(MUSAFIR_APP_SOURCES src/main.cpp assets/icons/musafir.qrc)
+if(WIN32)
+    list(APPEND MUSAFIR_APP_SOURCES assets/icons/musafir.rc)
+elseif(APPLE)
+    set_source_files_properties(assets/icons/Musafir.icns PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    list(APPEND MUSAFIR_APP_SOURCES assets/icons/Musafir.icns)
+endif()
+
+# WIN32 and MACOSX_BUNDLE make a windowed app: no console on Windows, a Musafir.app on macOS.
+add_executable(Musafir WIN32 MACOSX_BUNDLE ${MUSAFIR_APP_SOURCES})
 target_link_libraries(Musafir PRIVATE MusafirCore)
 
-if(WIN32)
-    set_target_properties(Musafir PROPERTIES WIN32_EXECUTABLE TRUE)
+if(APPLE)
+    set_target_properties(Musafir PROPERTIES
+        MACOSX_BUNDLE_ICON_FILE "Musafir.icns"
+        MACOSX_BUNDLE_BUNDLE_NAME "Musafir"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "com.github.musafir-ensf-614.musafir"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}")
 endif()
 
 # Integration tests use a temporary SQLite database, never the submitted user database.

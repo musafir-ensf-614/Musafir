@@ -1,6 +1,10 @@
 #include <QApplication>
 #include <QDate>
+#include <QDir>
+#include <QFileInfo>
+#include <QIcon>
 #include <QMessageBox>
+#include <QStandardPaths>
 #include <QStyle>
 #include <QStyleFactory>
 #include <QTimer>
@@ -20,17 +24,33 @@ static const char *STYLE_SHEET =
     "QHeaderView::section { background-color: #1f4e79; color: white; padding: 5px; border: none; }"
     "QTabBar::tab { padding: 8px 18px; }";
 
+// The database sits beside the executable, except where that folder is read-only.
+static QString databasePath()
+{
+    // A downloaded macOS app can run from a read-only copy, so its data goes to Application Support.
+    if (QApplication::applicationDirPath().endsWith(".app/Contents/MacOS")) {
+        const QString folder = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+        QDir().mkpath(folder);
+        return folder + "/musafir.db";
+    }
+    // An AppImage runs from a read-only mount, so its data goes beside the AppImage file.
+    const QString appImage = qEnvironmentVariable("APPIMAGE");
+    if (!appImage.isEmpty())
+        return QFileInfo(appImage).absolutePath() + "/musafir.db";
+    return QApplication::applicationDirPath() + "/musafir.db";
+}
+
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
     app.setApplicationName("Musafir");
+    app.setWindowIcon(QIcon(":/musafir.png"));
 
     app.setStyle(QStyleFactory::create("Fusion"));
     app.setPalette(app.style()->standardPalette());
     app.setStyleSheet(STYLE_SHEET);
 
-    QString databasePath = QApplication::applicationDirPath() + "/musafir.db";
-    if (!Database::instance().open(databasePath)) {
+    if (!Database::instance().open(databasePath())) {
         QMessageBox::critical(nullptr, "Musafir",
                               "The database could not be opened.\n" + Database::instance().lastError());
         return 1;

@@ -1,0 +1,342 @@
+# Builds and tests Musafir on Windows, macOS and Linux, then assembles the
+# submission package (section 7.2): the three executables and a source ZIP.
+#
+# Run it from the Actions tab ("Run workflow"), or push a tag such as v0.1 to
+# also publish the package as a GitHub Release.
+
+name: Package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths: ["src/**", "tests/**", "assets/**", "CMakeLists.txt", "README.md", ".github/workflows/package.yml"]
+  pull_request:
+    paths: ["src/**", "tests/**", "assets/**", "CMakeLists.txt", "README.md", ".github/workflows/package.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  QT_VERSION: "6.8.3"
+  QT_VERSION_MACOS: "6.11.3"
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: win64_msvc2022_64
+          cache: true
+
+      - name: Take the version from the release tag
+        shell: bash
+        run: |
+          VERSION=""
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION=$(echo "${GITHUB_REF_NAME#v}" | grep -oE '^[0-9]+(\.[0-9]+){0,3}' || true)
+          fi
+          echo "Version: ${VERSION:-default from CMakeLists.txt}"
+          echo "MUSAFIR_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMUSAFIR_BUILD_TESTS=ON "-DMUSAFIR_VERSION=$env:MUSAFIR_VERSION"
+          cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Bundle Qt and the C++ runtime
+        shell: pwsh
+        run: |
+          $out = "Musafir-Windows"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item build/Musafir.exe $out
+          # Only the SQLite driver is used; the others need client libraries we do not ship.
+          Get-ChildItem "$env:QT_ROOT_DIR/plugins/sqldrivers" -Filter *.dll |
+            Where-Object { $_.Name -notlike "qsqlite*" } | Remove-Item
+          windeployqt --release --no-translations --no-system-d3d-compiler --no-opengl-sw --no-compiler-runtime "$out/Musafir.exe"
+          # Ship the Visual C++ runtime beside the app, so no installer is needed.
+          Copy-Item "$env:VCToolsRedistDir/x64/Microsoft.VC143.CRT/*.dll" $out
+          if (Test-Path "$out/vc_redist.x64.exe") { throw "vc_redist.x64.exe should not be in the package" }
+          Get-ChildItem $out -Recurse | Select-Object -ExpandProperty FullName
+
+      # Hide the runner's Qt, so the app must start from the bundled files alone.
+      - name: Check the app starts
+        shell: pwsh
+        run: |
+          $qt = $env:QT_ROOT_DIR
+          Rename-Item $qt "$qt.hidden"
+          Remove-Item Env:QT_PLUGIN_PATH, Env:QML2_IMPORT_PATH -ErrorAction SilentlyContinue
+          $env:PATH = ($env:PATH -split ';' | Where-Object { $_ -notlike "$qt*" }) -join ';'
+          try {
+            $p = Start-Process Musafir-Windows/Musafir.exe -PassThru
+            Start-Sleep 8
+            if ($p.HasExited) { throw "Musafir exited early with code $($p.ExitCode)" }
+            Stop-Process $p
+            Start-Sleep 2
+            if (-not (Test-Path Musafir-Windows/musafir.db)) { throw "musafir.db was not created" }
+            Remove-Item Musafir-Windows/musafir.db
+          } finally {
+            Rename-Item "$qt.hidden" (Split-Path $qt -Leaf)
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Musafir-Windows
+          path: Musafir-Windows
+
+  macos:
+    name: macOS
+    runs-on: macos-latest
+    env:
+      HAVE_SIGNING: ${{ secrets.MACOS_CERT_P12 != '' }}
+      HAVE_NOTARY: ${{ secrets.NOTARY_KEY_P8 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Qt 6.8 links the AGL framework, which newer macOS SDKs no longer include.
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION_MACOS }}
+          cache: true
+
+      - name: Take the version from the release tag
+        shell: bash
+        run: |
+          VERSION=""
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION=$(echo "${GITHUB_REF_NAME#v}" | grep -oE '^[0-9]+(\.[0-9]+){0,3}' || true)
+          fi
+          echo "Version: ${VERSION:-default from CMakeLists.txt}"
+          echo "MUSAFIR_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build (universal, for Apple silicon and Intel)
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMUSAFIR_BUILD_TESTS=ON "-DMUSAFIR_VERSION=$MUSAFIR_VERSION" \
+            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+          cmake --build build -j 4
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Bundle Qt
+        run: |
+          # Only the SQLite driver is used; the others need client libraries we do not ship.
+          find "$QT_ROOT_DIR/plugins/sqldrivers" -name '*.dylib' ! -name 'libqsqlite*' -delete
+          macdeployqt build/Musafir.app -always-overwrite
+          lipo -info build/Musafir.app/Contents/MacOS/Musafir
+
+      - name: Import the Developer ID certificate
+        if: env.HAVE_SIGNING == 'true'
+        env:
+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          echo "$MACOS_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+          # The runner lacks Apple's Developer ID intermediate certificates, without which the identity is not trusted.
+          for CA in DeveloperIDG2CA DeveloperIDCA; do
+            curl -fsSL -o "$RUNNER_TEMP/$CA.cer" "https://www.apple.com/certificateauthority/$CA.cer"
+            security import "$RUNNER_TEMP/$CA.cer" -k "$KEYCHAIN" || true
+          done
+          FOUND=$(security find-identity -v -p codesigning "$KEYCHAIN" | grep -o '"[^"]*"' | tr -d '"' | paste -sd ',' -)
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | grep "Developer ID Application" | head -1 | awk -F'"' '{print $2}')
+          if [ -z "$IDENTITY" ]; then
+            MSG="MACOS_CERT_P12 has no Developer ID Application certificate (it has: ${FOUND:-none}). Export the Developer ID Application certificate with its private key and update the secret."
+            # A release must be notarized; other builds fall back to ad-hoc signing.
+            case "$GITHUB_REF" in
+              refs/tags/*) echo "::error::$MSG"; exit 1 ;;
+              *) echo "::warning::$MSG"; exit 0 ;;
+            esac
+          fi
+          echo "Signing with: $IDENTITY"
+          echo "SIGN_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+
+      - name: Sign
+        run: |
+          if [ -n "$SIGN_IDENTITY" ]; then
+            codesign --force --deep --options runtime --timestamp --sign "$SIGN_IDENTITY" build/Musafir.app
+          else
+            echo "::warning::No Developer ID certificate is set, so the app is ad-hoc signed and macOS will ask the user to allow it."
+            codesign --force --deep --sign - build/Musafir.app
+          fi
+          codesign --verify --deep --strict --verbose=2 build/Musafir.app
+
+      - name: Notarize
+        if: env.SIGN_IDENTITY != '' && env.HAVE_NOTARY == 'true'
+        env:
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          echo "$NOTARY_KEY_P8" > "$RUNNER_TEMP/notary.p8"
+          ditto -c -k --keepParent build/Musafir.app "$RUNNER_TEMP/Musafir-notarize.zip"
+          xcrun notarytool submit "$RUNNER_TEMP/Musafir-notarize.zip" \
+            --key "$RUNNER_TEMP/notary.p8" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID" \
+            --wait --timeout 2h --output-format json | tee "$RUNNER_TEMP/notary.json"
+          STATUS=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['status'])" "$RUNNER_TEMP/notary.json")
+          if [ "$STATUS" != "Accepted" ]; then
+            ID=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['id'])" "$RUNNER_TEMP/notary.json")
+            xcrun notarytool log "$ID" --key "$RUNNER_TEMP/notary.p8" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID"
+            exit 1
+          fi
+          xcrun stapler staple build/Musafir.app
+          spctl --assess --type execute --verbose build/Musafir.app
+          rm "$RUNNER_TEMP/notary.p8"
+
+      # Hide the runner's Qt, so the app must start from the bundled files alone.
+      - name: Check the app starts
+        run: |
+          mv "$QT_ROOT_DIR" "$QT_ROOT_DIR.hidden"
+          trap 'mv "$QT_ROOT_DIR.hidden" "$QT_ROOT_DIR"' EXIT
+          env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH build/Musafir.app/Contents/MacOS/Musafir &
+          PID=$!
+          sleep 8
+          kill -0 $PID || { echo "Musafir exited early"; exit 1; }
+          kill $PID
+          test -f "$HOME/Library/Application Support/Musafir/musafir.db"
+
+      - name: Archive (keeps the app's symbolic links and signature)
+        run: ditto -c -k --keepParent build/Musafir.app Musafir-macOS.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Musafir-macOS
+          path: Musafir-macOS.zip
+
+  linux:
+    name: Linux
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build and packaging libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl1-mesa-dev libegl1 libfuse2 libfontconfig1 libdbus-1-3 \
+            libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 \
+            libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 xvfb
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          cache: true
+
+      - name: Take the version from the release tag
+        shell: bash
+        run: |
+          VERSION=""
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION=$(echo "${GITHUB_REF_NAME#v}" | grep -oE '^[0-9]+(\.[0-9]+){0,3}' || true)
+          fi
+          echo "Version: ${VERSION:-default from CMakeLists.txt}"
+          echo "MUSAFIR_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMUSAFIR_BUILD_TESTS=ON "-DMUSAFIR_VERSION=$MUSAFIR_VERSION"
+          cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Bundle as an AppImage
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: |
+          # Only the SQLite driver is used; the others need client libraries we do not ship.
+          find "$QT_ROOT_DIR/plugins/sqldrivers" -name '*.so' ! -name 'libqsqlite*' -delete
+          wget -q https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x linuxdeploy*.AppImage
+          printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Musafir' \
+            'Comment=Flight reservation system' 'Exec=Musafir' 'Icon=musafir' 'Categories=Office;' > musafir.desktop
+          export QMAKE="$QT_ROOT_DIR/bin/qmake"
+          export LD_LIBRARY_PATH="$QT_ROOT_DIR/lib:$LD_LIBRARY_PATH"
+          ./linuxdeploy-x86_64.AppImage --appdir AppDir --executable build/Musafir \
+            --desktop-file musafir.desktop --icon-file assets/icons/musafir.png \
+            --plugin qt --output appimage
+          test -f Musafir-x86_64.AppImage || mv Musafir*.AppImage Musafir-x86_64.AppImage
+          chmod +x Musafir-x86_64.AppImage
+
+      - name: Check the app starts
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        # Hide the runner's Qt, so the app must start from the bundled files alone.
+        run: |
+          mv "$QT_ROOT_DIR" "$QT_ROOT_DIR.hidden"
+          trap 'mv "$QT_ROOT_DIR.hidden" "$QT_ROOT_DIR"' EXIT
+          env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH -u LD_LIBRARY_PATH xvfb-run -a ./Musafir-x86_64.AppImage &
+          sleep 10
+          pgrep -f Musafir-x86_64 >/dev/null || { echo "Musafir exited early"; exit 1; }
+          test -f musafir.db || { echo "musafir.db was not created beside the AppImage"; exit 1; }
+          pkill -f Musafir-x86_64 || true
+          rm -f musafir.db
+
+      # Artifacts lose the executable bit, so the AppImage travels inside a tar.
+      - name: Archive
+        run: tar -cf Musafir-Linux.tar Musafir-x86_64.AppImage
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Musafir-Linux
+          path: Musafir-Linux.tar
+
+  package:
+    name: Submission package
+    needs: [windows, macos, linux]
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Assemble Musafir_Implementation.zip
+        run: |
+          PKG=Musafir_Implementation
+          mkdir -p "$PKG/Musafir_Executables/Windows" "$PKG/Musafir_Executables/macOS" "$PKG/Musafir_Executables/Linux"
+          cp -R artifacts/Musafir-Windows/. "$PKG/Musafir_Executables/Windows/"
+          ditto -x -k artifacts/Musafir-macOS/Musafir-macOS.zip "$PKG/Musafir_Executables/macOS/"
+          tar -xf artifacts/Musafir-Linux/Musafir-Linux.tar -C "$PKG/Musafir_Executables/Linux/"
+          git archive --format=zip --prefix=Musafir_Source/ -o "$PKG/Musafir_Source.zip" HEAD \
+            CMakeLists.txt README.md src tests assets
+          cp README.md "$PKG/README.md"
+          ditto -c -k --keepParent "$PKG" "$PKG.zip"
+          unzip -l "$PKG.zip" | grep -v -e "\.dll$" -e "Frameworks/" -e "PlugIns/" | head -60
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Musafir_Implementation
+          path: Musafir_Implementation.zip
+
+      - name: Publish a release for version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" Musafir_Implementation.zip --title "Musafir $GITHUB_REF_NAME" --generate-notes
