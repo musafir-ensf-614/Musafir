@@ -1,7 +1,7 @@
 # Builds and tests Musafir on Windows, macOS and Linux, then assembles the
 # submission package (section 7.2): the three executables and a source ZIP.
 #
-# Run it from the Actions tab ("Run workflow"), or push a tag such as v1.0 to
+# Run it from the Actions tab ("Run workflow"), or push a tag such as v0.1 to
 # also publish the package as a GitHub Release.
 
 name: Package
