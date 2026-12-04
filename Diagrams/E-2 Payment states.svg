@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660" viewBox="0 0 1040 660" font-family="Arial">
+<title>E-2 Payment states</title>
+<rect width="1040" height="660" fill="#FFFFFF"/>
+<defs><marker id="arr" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#2F4A66" stroke-width="1.4"/></marker></defs>
+<circle cx="160" cy="40" r="10" fill="#181818"/>
+<path d="M160,50 L160,88" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="40" y="90" width="260" height="96" rx="14" ry="14" fill="#E2E2F0" stroke="#181818" stroke-width="1.5"/>
+<line x1="40" y1="118" x2="300" y2="118" stroke="#181818" stroke-width="1"/>
+<text x="170.0" y="108.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">EnteringDetails</text>
+<text x="50.0" y="136.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">do / choose credit card, debit card</text>
+<text x="50.0" y="152.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">or PayPal and enter its details</text>
+<rect x="500" y="90" width="270" height="96" rx="14" ry="14" fill="#E2E2F0" stroke="#181818" stroke-width="1.5"/>
+<line x1="500" y1="118" x2="770" y2="118" stroke="#181818" stroke-width="1"/>
+<text x="635.0" y="108.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">Authorizing</text>
+<text x="510.0" y="136.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">do / check the customer may access</text>
+<text x="510.0" y="152.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">the reservation; simulate the</text>
+<text x="510.0" y="168.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">payment with the chosen method</text>
+<path d="M300,115 L498,115" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="400.0" y="104.0" font-size="13" font-weight="normal" text-anchor="middle" fill="#000000">Pay Now</text>
+<path d="M500,160 L302,160" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="400.0" y="176.0" font-size="13" font-weight="normal" text-anchor="middle" fill="#000000">[access denied] / show error</text>
+<path d="M560,186 L560,250 L250,250 L250,188" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="262.0" y="268.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">[declined] / save a Failed</text>
+<text x="262.0" y="284.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">payment record; show error</text>
+<path d="M660,186 L660,328" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="668.0" y="252.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">[approved]</text>
+<rect x="500" y="330" width="280" height="112" rx="14" ry="14" fill="#E2E2F0" stroke="#181818" stroke-width="1.5"/>
+<line x1="500" y1="358" x2="780" y2="358" stroke="#181818" stroke-width="1"/>
+<text x="640.0" y="348.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">Saving</text>
+<text x="510.0" y="376.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">do / in one transaction: recheck the</text>
+<text x="510.0" y="392.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">reservation, flight and amount; save</text>
+<text x="510.0" y="408.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">the payment record; confirm the booking</text>
+<text x="510.0" y="424.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">or apply the seat change</text>
+<path d="M500,420 L180,420 L180,188" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="192.0" y="412.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">[a step failed] / roll back; show error</text>
+<circle cx="980" cy="386" r="11" fill="#FFFFFF" stroke="#181818" stroke-width="1.5"/>
+<circle cx="980" cy="386" r="7" fill="#181818"/>
+<path d="M780,386 L967,386" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="790.0" y="346.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">[all steps succeeded]</text>
+<text x="790.0" y="362.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">/ commit; show approval message</text>
+<circle cx="80" cy="560" r="11" fill="#FFFFFF" stroke="#181818" stroke-width="1.5"/>
+<circle cx="80" cy="560" r="7" fill="#181818"/>
+<path d="M80,186 L80,548" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="88.0" y="312.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">Cancel</text>
+<line x1="171" y1="40" x2="330" y2="40" stroke="#999999" stroke-dasharray="4,3"/>
+<path d="M330,18 L660,18 L670,28 L670,64 L330,64 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="338.0" y="36.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">Opened with the booking total for a new booking,</text>
+<text x="338.0" y="52.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">or with the extra-seat cost for a seat increase.</text>
+<line x1="980" y1="398" x2="980" y2="470" stroke="#999999" stroke-dasharray="4,3"/>
+<path d="M700,470 L990,470 L1000,480 L1000,532 L700,532 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="708.0" y="488.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">The payment is stored as Completed. The</text>
+<text x="708.0" y="504.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">reservation is now Confirmed or has its new</text>
+<text x="708.0" y="520.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">seat count (E-3, Figure D-4).</text>
+<line x1="92" y1="560" x2="120" y2="560" stroke="#999999" stroke-dasharray="4,3"/>
+<path d="M120,520 L470,520 L480,530 L480,582 L120,582 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="128.0" y="538.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">For a new booking, the pending reservation is then</text>
+<text x="128.0" y="554.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">cancelled and its seats released (E-3). For a seat</text>
+<text x="128.0" y="570.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">change, the booking stays as it was.</text>
+<path d="M560,580 L990,580 L1000,590 L1000,626 L560,626 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="568.0" y="598.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">These are process states, not stored statuses. A payment record</text>
+<text x="568.0" y="614.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">is stored as Completed or Failed; a refund is a separate Refunded record.</text>
+</svg>

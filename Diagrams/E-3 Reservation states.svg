@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="700" viewBox="0 0 940 700" font-family="Arial">
+<title>E-3 Reservation states</title>
+<rect width="940" height="700" fill="#FFFFFF"/>
+<defs><marker id="arr" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#2F4A66" stroke-width="1.4"/></marker></defs>
+<line x1="610" y1="102" x2="610" y2="172" stroke="#999999" stroke-dasharray="4,3"/>
+<path d="M480,40 L870,40 L880,50 L880,102 L480,102 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="488.0" y="58.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">Used when the customer abandons the payment. A pending</text>
+<text x="488.0" y="74.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">hold can be released even after departure, and no refund</text>
+<text x="488.0" y="90.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">is recorded because nothing was paid.</text>
+<line x1="192" y1="461" x2="420" y2="461" stroke="#999999" stroke-dasharray="4,3"/>
+<path d="M420,446 L830,446 L840,456 L840,492 L420,492 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="428.0" y="464.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">Extra seats are paid for first. The payment and the seat</text>
+<text x="428.0" y="480.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">change commit in one transaction (Figure D-4).</text>
+<line x1="670" y1="636" x2="670" y2="620" stroke="#999999" stroke-dasharray="4,3"/>
+<path d="M460,636 L870,636 L880,646 L880,682 L460,682 z" fill="#FFFFE0" stroke="#999999"/>
+<text x="468.0" y="654.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">The reservation keeps its stored status (Confirmed or</text>
+<text x="468.0" y="670.0" font-size="12" font-weight="normal" text-anchor="start" fill="#000000">Cancelled) and stays in the booking history.</text>
+<rect x="80" y="150" width="160" height="56" rx="14" ry="14" fill="#E2E2F0" stroke="#181818" stroke-width="1.5"/>
+<line x1="80" y1="178" x2="240" y2="178" stroke="#181818" stroke-width="1"/>
+<text x="160.0" y="168.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">Pending</text>
+<rect x="80" y="380" width="160" height="56" rx="14" ry="14" fill="#E2E2F0" stroke="#181818" stroke-width="1.5"/>
+<line x1="80" y1="408" x2="240" y2="408" stroke="#181818" stroke-width="1"/>
+<text x="160.0" y="398.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">Confirmed</text>
+<rect x="680" y="380" width="160" height="56" rx="14" ry="14" fill="#E2E2F0" stroke="#181818" stroke-width="1.5"/>
+<line x1="680" y1="408" x2="840" y2="408" stroke="#181818" stroke-width="1"/>
+<text x="760.0" y="398.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">Cancelled</text>
+<circle cx="160" cy="40" r="10" fill="#181818"/>
+<path d="M160,50 L160,148" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="174.0" y="74.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">createReservation()</text>
+<text x="174.0" y="90.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">[flight not departed and enough seats]</text>
+<text x="174.0" y="106.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">/ hold seats</text>
+<path d="M160,206 L160,378" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="174.0" y="258.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">confirmReservation()</text>
+<text x="174.0" y="274.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">[payment recorded for the total]</text>
+<path d="M240,178 L760,178 L760,378" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="260.0" y="168.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">cancelReservation() / release seats</text>
+<path d="M240,408 L678,408" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="460.0" y="380.0" font-size="13" font-weight="normal" text-anchor="middle" fill="#000000">cancelReservation() [flight not departed]</text>
+<text x="460.0" y="396.0" font-size="13" font-weight="normal" text-anchor="middle" fill="#000000">/ release seats; record refund</text>
+<path d="M130,436 L130,480 L190,480 L190,438" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="60.0" y="504.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">modifySeats(newSeats)</text>
+<text x="60.0" y="520.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">[flight not departed and new seat count valid]</text>
+<text x="60.0" y="536.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">/ update seats and total;</text>
+<text x="60.0" y="552.0" font-size="13" font-weight="normal" text-anchor="start" fill="#000000">record refund if seats were removed</text>
+<circle cx="900" cy="408" r="11" fill="#FFFFFF" stroke="#181818" stroke-width="1.5"/>
+<circle cx="900" cy="408" r="7" fill="#181818"/>
+<path d="M840,408 L887,408" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M80,422 L40,422 L40,620 L900,620 L900,421" fill="none" stroke="#2F4A66" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="470.0" y="610.0" font-size="13" font-weight="normal" text-anchor="middle" fill="#000000">when [flight departed]</text>
+</svg>
