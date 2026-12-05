@@ -15,7 +15,7 @@ reservations, and administrators manage flights, routes and aircraft.
 | `Musafir_Executables/Windows/` | `Musafir.exe` with the Qt and Visual C++ libraries it needs |
 | `Musafir_Executables/macOS/` | `Musafir.app`, for Apple silicon and Intel Macs (macOS 12 or later) |
 | `Musafir_Executables/Linux/` | `Musafir-x86_64.AppImage`, a single file for 64-bit Linux |
-| `Musafir_Source.zip` | The source code: `src/`, `tests/`, `assets/`, `CMakeLists.txt` and this README |
+| `Musafir_Source.zip` | The source code: `src/`, `tests/`, `assets/` and `CMakeLists.txt` |
 
 The package is built by the GitHub Actions workflow in
 `.github/workflows/package.yml`, which also runs the tests on all three systems.
