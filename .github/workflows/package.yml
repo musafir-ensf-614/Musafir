@@ -326,7 +326,7 @@ jobs:
           ditto -x -k artifacts/Musafir-macOS/Musafir-macOS.zip "$PKG/Musafir_Executables/macOS/"
           tar -xf artifacts/Musafir-Linux/Musafir-Linux.tar -C "$PKG/Musafir_Executables/Linux/"
           git archive --format=zip --prefix=Musafir_Source/ -o "$PKG/Musafir_Source.zip" HEAD \
-            CMakeLists.txt README.md src tests assets
+            CMakeLists.txt src tests assets
           cp README.md "$PKG/README.md"
           cp Musafir_Design_Document.docx Musafir_Design_Document.pdf "$PKG/"
           # Only the diagram files tracked in Git (no stray system files).
