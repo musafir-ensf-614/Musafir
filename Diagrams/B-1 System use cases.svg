@@ -29,6 +29,9 @@
 <path d="M1091.0,1105.0 L849.6,1038.6" fill="none" stroke="#34506B" stroke-width="1"/>
 <path d="M1091.0,1105.0 L869.6,1093.6" fill="none" stroke="#34506B" stroke-width="1"/>
 <path d="M1091.0,1105.0 L861.1,1144.5" fill="none" stroke="#34506B" stroke-width="1"/>
+<path d="M620.6,649.9 L724.3,666.8 A5.5,5.5 0 0 1 735.1,668.6 L787.8,677.1 A5.5,5.5 0 0 1 798.6,678.9 L826.8,683.5 A5.5,5.5 0 0 1 837.7,685.3 L853.3,687.8 A5.5,5.5 0 0 1 864.1,689.6 L965.0,706.0" fill="none" stroke="#34506B" stroke-width="1"/>
+<path d="M682.7,723.0 L717.9,722.2 A5.5,5.5 0 0 1 728.9,721.9 L782.7,720.6 A5.5,5.5 0 0 1 793.7,720.4 L822.6,719.7 A5.5,5.5 0 0 1 833.6,719.4 L965.0,716.3" fill="none" stroke="#34506B" stroke-width="1"/>
+<path d="M662.5,787.4 L715.9,776.5 A5.5,5.5 0 0 1 726.7,774.4 L780.3,763.5 A5.5,5.5 0 0 1 791.1,761.3 L965.0,726.1" fill="none" stroke="#34506B" stroke-width="1"/>
 <path d="M415.1,245.5 L563.6,200.9" fill="none" stroke="#34506B" stroke-width="1.1" stroke-dasharray="6,4"/>
 <polyline points="555.5,208.4 563.6,200.9 552.7,199.1" fill="none" stroke="#34506B" stroke-width="1.2"/>
 <rect x="275.0" y="193.0" width="196.0" height="33" fill="#FFFFFF" opacity="0.92"/>
@@ -75,12 +78,13 @@
 <g class="usecase" id="uc_mflights"><ellipse cx="800" cy="1025" rx="71.2" ry="19" fill="#EEF4FA" stroke="#181818" stroke-width="0.8"/><text x="800" y="1030" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000">Manage flights</text></g>
 <g class="usecase" id="uc_mroutes"><ellipse cx="800" cy="1090" rx="70.9" ry="19" fill="#EEF4FA" stroke="#181818" stroke-width="0.8"/><text x="800" y="1095" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000">Manage routes</text></g>
 <g class="usecase" id="uc_maircraft"><ellipse cx="800" cy="1155" rx="73.3" ry="19" fill="#EEF4FA" stroke="#181818" stroke-width="0.8"/><text x="800" y="1160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000">Manage aircraft</text></g>
-<polygon points="245,1100 535,1100 545,1110 545,1178 245,1178" fill="#FEFFDD" stroke="#181818" stroke-width="0.8"/>
-<polyline points="535,1100 535,1110 545,1110" fill="none" stroke="#181818" stroke-width="0.8"/>
-<text x="253" y="1118" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#000">Modify reservation and Cancel reservation:</text>
-<text x="253" y="1134" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#000">removing seats from, or cancelling, a confirmed</text>
-<text x="253" y="1150" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#000">booking records a simulated refund for the</text>
-<text x="253" y="1166" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#000">affected amount.</text>
+<polygon points="245,1092 535,1092 545,1102 545,1186 245,1186" fill="#FEFFDD" stroke="#181818" stroke-width="0.8"/>
+<polyline points="535,1092 535,1102 545,1102" fill="none" stroke="#181818" stroke-width="0.8"/>
+<text x="253" y="1110" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#000">Modify reservation and Cancel reservation:</text>
+<text x="253" y="1126" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#000">removing seats from, or cancelling, a confirmed</text>
+<text x="253" y="1142" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#000">booking records a simulated refund for the</text>
+<text x="253" y="1158" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#000">affected amount, returned through the</text>
+<text x="253" y="1174" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#000">Payment Processor.</text>
 <g class="actor" id="actor_user">
 <circle cx="600" cy="32" r="11" fill="#F3F3F3" stroke="#181818" stroke-width="1.2"/>
 <line x1="600" y1="43" x2="600" y2="74" stroke="#181818" stroke-width="1.2"/>
@@ -104,6 +108,11 @@
 <line x1="1020" y1="562" x2="1004" y2="586" stroke="#181818" stroke-width="1.2"/>
 <line x1="1020" y1="562" x2="1036" y2="586" stroke="#181818" stroke-width="1.2"/>
 <text x="1020" y="606" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000">Flight Agent</text>
+</g>
+<g class="actor" id="actor_processor">
+<rect x="965" y="688" width="110" height="54" fill="#F3F3F3" stroke="#181818" stroke-width="1.2"/>
+<text x="1020" y="711" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000">Payment</text>
+<text x="1020" y="728" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000">Processor</text>
 </g>
 <g class="actor" id="actor_admin">
 <circle cx="1115" cy="1075" r="11" fill="#F3F3F3" stroke="#181818" stroke-width="1.2"/>
