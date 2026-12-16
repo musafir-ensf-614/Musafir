@@ -19,6 +19,9 @@
                 <mxCell id="a_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F3F3F3;strokeColor=#181818;fontFamily=Arial;fontSize=14;" value="System&lt;br&gt;Administrator" vertex="1">
                     <mxGeometry height="77" width="40" x="1095" y="1064" as="geometry"/>
                 </mxCell>
+                <mxCell id="a_processor" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F3F3;strokeColor=#181818;fontFamily=Arial;fontSize=14;" value="Payment&lt;br&gt;Processor" vertex="1">
+                    <mxGeometry height="54" width="110" x="965" y="688" as="geometry"/>
+                </mxCell>
                 <mxCell id="uc_login" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#181818;fontFamily=Arial;fontSize=14;" value="Log in" vertex="1">
                     <mxGeometry height="38" width="89" x="555" y="171" as="geometry"/>
                 </mxCell>
@@ -73,8 +76,8 @@
                 <mxCell id="uc_maircraft" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#181818;fontFamily=Arial;fontSize=14;" value="Manage aircraft" vertex="1">
                     <mxGeometry height="38" width="147" x="727" y="1136" as="geometry"/>
                 </mxCell>
-                <mxCell id="note_refund" parent="1" style="shape=note;size=10;whiteSpace=wrap;html=1;fillColor=#FEFFDD;strokeColor=#181818;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=12;" value="Modify reservation and Cancel reservation: removing seats from, or cancelling, a confirmed booking records a simulated refund for the affected amount." vertex="1">
-                    <mxGeometry height="78" width="300" x="245" y="1100" as="geometry"/>
+                <mxCell id="note_refund" parent="1" style="shape=note;size=10;whiteSpace=wrap;html=1;fillColor=#FEFFDD;strokeColor=#181818;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=12;" value="Modify reservation and Cancel reservation: removing seats from, or cancelling, a confirmed booking records a simulated refund for the affected amount, returned through the Payment Processor." vertex="1">
+                    <mxGeometry height="94" width="300" x="245" y="1092" as="geometry"/>
                 </mxCell>
                 <mxCell id="g_cust" edge="1" parent="1" source="a_cust" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#181818;exitX=0.5;exitY=0;entryX=0;entryY=0.4286;entryPerimeter=0;" target="a_user" value="">
                     <mxGeometry relative="1" as="geometry">
@@ -189,6 +192,15 @@
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="as19" edge="1" parent="1" source="a_admin" style="html=1;endArrow=none;strokeColor=#34506B;jumpStyle=arc;jumpSize=11;" target="uc_maircraft" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="as20" edge="1" parent="1" source="a_processor" style="html=1;endArrow=none;strokeColor=#34506B;jumpStyle=arc;jumpSize=11;" target="uc_pay" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="as21" edge="1" parent="1" source="a_processor" style="html=1;endArrow=none;strokeColor=#34506B;jumpStyle=arc;jumpSize=11;" target="uc_modify" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="as22" edge="1" parent="1" source="a_processor" style="html=1;endArrow=none;strokeColor=#34506B;jumpStyle=arc;jumpSize=11;" target="uc_cancel" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>
